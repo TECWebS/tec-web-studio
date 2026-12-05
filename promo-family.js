@@ -36,7 +36,7 @@
           '<a href="' + REQUEST_URL + '" class="btn-primary">Start My Family Tree</a>' +
           '<a href="#family-tree" class="btn-ghost">See What’s Included</a>' +
         '</div>' +
-        '<p class="hero-note">Family Tree Build · $799' + (isNov ? ' this November' : '') + ' · Built for you, start to finish</p>';
+        '<p class="hero-note">Family Tree Build · <s class="was">$799</s> $499' + (isNov ? ' this November' : '') + ' · Built for you, start to finish</p>';
     }
 
     // ── HERO VISUAL: a family tree instead of the browser mockup ──
@@ -108,7 +108,7 @@
         '</div>' +
 
         '<div class="fam-cta">' +
-          '<div class="fam-price">$799<small>' + season + ' special · a full year of hosting included</small></div>' +
+          '<div class="fam-price"><s class="was">$799</s> $499<small>' + season + ' special · a full year of hosting included</small></div>' +
           '<a href="' + REQUEST_URL + '" class="fam-btn">Start My Family Tree ' + ARROW + '</a>' +
           '<p class="fam-steps">You send a request, we build your preview first, and you only pay once you love it.</p>' +
           '<a href="family-tree.html" class="fam-sample">Explore a sample tree first</a>' +
