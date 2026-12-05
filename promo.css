@@ -321,3 +321,7 @@ body.promo-family .promo-pop-copy { background: #B5532A; }
 .fam-two-note { text-align: center; margin-top: 22px; font-size: 15px; font-weight: 600; color: #6b2f12; line-height: 1.6; }
 .fam-sample { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #A24A25; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .fam-two-grid { grid-template-columns: 1fr; } .fam-two { padding: 26px 20px; } }
+
+
+/* price drop: old price struck through */
+.fam-price .was, .hero-note .was { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .7; font-size: .65em; margin-right: 6px; font-weight: 400; }
