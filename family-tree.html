@@ -137,6 +137,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .form-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; margin-top: 28px; box-shadow: 0 10px 40px rgba(60,40,20,.06); }
 .price-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; }
 .price { font-family: var(--serif); font-size: 46px; color: var(--evergreen); line-height: 1; }
+.was { color: var(--muted); font-size: .6em; font-weight: 400; text-decoration: line-through; text-decoration-thickness: 2px; margin-right: 6px; opacity: .8; }
 .price small { font-size: 14px; color: var(--muted); font-family: var(--sans); display: block; margin-top: 6px; }
 .group-lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin: 22px 0 10px; }
 .host-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -209,7 +210,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   <p class="talk">Let's give your family something to talk about.</p>
   <div class="hero-actions">
     <a class="btn btn-light" href="#demo">Explore a sample tree</a>
-    <a class="btn btn-outline" href="#request">Request yours · $799</a>
+    <a class="btn btn-outline" href="#request">Request yours · <s class="was">$799</s> $499</a>
   </div>
   <p class="dates" id="heroDates">Requests open November 15 – December 31</p>
 </header>
@@ -298,7 +299,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
     <form id="treeForm" novalidate>
       <div class="honey" aria-hidden="true"><label for="website2">Leave this empty</label><input type="text" id="website2" tabindex="-1" autocomplete="off"></div>
       <div class="price-row">
-        <div><div class="price">$799</div><small>One-time · your family site, family dashboard, and first 20–25 people</small></div>
+        <div><div class="price"><s class="was">$799</s> $499</div><small>One-time · your family site, family dashboard, and first 20–25 people</small></div>
         <div style="max-width:380px;font-size:14px;color:var(--muted);">Includes two websites: your interactive family tree that family and the public see, and a family dashboard at a separate link where a few family members add photos, update stories, and add, remove, or edit family members whenever they need to.</div>
       </div>
 
@@ -340,7 +341,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
         <div class="f full"><label for="fNotes">Tell us about your family (optional)</label><textarea id="fNotes" maxlength="2000" placeholder="Who's the family historian? Any stories, traditions or branches you especially want to include?"></textarea></div>
       </div>
 
-      <div class="total-row"><span>Total, once approved</span><strong id="total">$799</strong></div>
+      <div class="total-row"><span>Total, once approved</span><strong id="total">$499</strong></div>
       <p class="fine">Nothing is charged today. You'll pay through a private link after you approve your tree's shell.</p>
       <div class="missing" id="missing"></div>
       <button type="submit" class="send" id="sendBtn">Send my request</button>
@@ -526,7 +527,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modal').classList.contains('open')) close(); });
 
   /* ── Request form ── */
-  var API = 'https://api.tecwebstudio.com', PRICE = 799, ADDON = 75, host = 'subdomain';
+  var API = 'https://api.tecwebstudio.com', PRICE = 499, ADDON = 75, host = 'subdomain';
   document.querySelectorAll('.host-card').forEach(function (b) {
     b.addEventListener('click', function () {
       host = b.getAttribute('data-host');
