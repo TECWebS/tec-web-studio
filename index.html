@@ -3,396 +3,1530 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Complete your order — TEC Web Studio</title>
+<title>TEC Web Studio</title>
+<meta name="description" content="TEC Web Studio builds affordable, professional websites for small businesses. Websites starting at $299.">
+
+<!-- Link preview (Open Graph / Twitter Card) -->
+<meta property="og:title" content="TEC Web Studio — Affordable, Professional Websites for Small Businesses">
+<meta property="og:description" content="TEC Web Studio builds affordable, professional websites for small businesses. Websites starting at $299.">
+<meta property="og:image" content="https://www.tecwebstudio.com/TEC_Web_Studio_OG_banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.tecwebstudio.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEC Web Studio — Affordable, Professional Websites for Small Businesses">
+<meta name="twitter:description" content="TEC Web Studio builds affordable, professional websites for small businesses. Websites starting at $299.">
+<meta name="twitter:image" content="https://www.tecwebstudio.com/TEC_Web_Studio_OG_banner.png">
+
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-fixed-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-fixed-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-fixed.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="site.css">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --teal: #6AABB0; --teal-dark: #3d7a80; --teal-deep: #2f6166; --gold: #F5C842; --dark: #1a2e2e; --muted: #557070; --border: #d0e4e6;
-  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --display: Georgia, "Times New Roman", serif; }
-body { font-family: var(--ui); background: #f0f7f8; color: var(--dark); min-height: 100vh; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid rgba(61,122,128,.45); outline-offset: 2px; }
-.hero { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); padding: 44px 24px 34px; text-align: center; color: #fff; }
-.badge { display: inline-block; background: var(--gold); color: var(--dark); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 14px; }
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 5vw, 36px); }
-.hero p { margin-top: 8px; opacity: .92; }
-.steps { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.step { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); border-radius: 50px; padding: 6px 14px 6px 6px; font-size: 13.5px; font-weight: 600; }
-.step .n { width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 12.5px; }
-.step.done .n { background: var(--gold); color: var(--dark); }
-.step.current { background: #fff; color: var(--teal-deep); }
-.step.current .n { background: var(--teal-dark); color: #fff; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 30px 18px 60px; }
-.card { background: #fff; border: 2px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
-.card-head { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); padding: 14px 22px; color: #fff; font-family: var(--display); font-size: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.card-head button { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 50px; padding: 6px 14px; font: 600 12.5px var(--ui); cursor: pointer; }
-.doc { max-height: 560px; overflow-y: auto; padding: 24px 26px; border-bottom: 1px solid var(--border); }
-.doc h1 { font-size: 24px !important; }
-.doc h2 { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--teal-deep); margin: 24px 0 8px; }
-.doc p, .doc li { font-size: 14.5px; line-height: 1.7; color: #2c3e3e; }
-.doc p { margin-bottom: 10px; }
-.doc ul { margin: 0 0 12px 20px; }
-.doc li { margin-bottom: 5px; }
-.doc .todo { background: #fff3b0; color: #3d3200; padding: 0 3px; border-radius: 3px; font-weight: 600; }
-.scroll-hint { font-size: 12.5px; color: var(--muted); text-align: center; padding: 8px 18px; background: #f8fcfc; }
-.sign { padding: 22px 26px 26px; }
-.check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; cursor: pointer; }
-.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal-dark); flex-shrink: 0; }
-.check span { font-size: 14.5px; line-height: 1.6; }
-label.lab { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 6px; }
-input.name { width: 100%; border: 2px solid var(--border); border-radius: 10px; padding: 12px 14px; font: 16px var(--ui); color: var(--dark); }
-input.name:focus { border-color: var(--teal); outline: none; }
-.sig-preview { min-height: 52px; border-bottom: 2px solid var(--dark); margin: 16px 0 6px; font-family: 'Caveat', 'Brush Script MT', cursive; font-size: 34px; color: var(--teal-deep); padding: 0 4px; line-height: 1.4; overflow-wrap: anywhere; }
-.sig-caption { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
-.btn { width: 100%; background: var(--teal-dark); color: #fff; border: 0; border-radius: 50px; padding: 15px; font: 700 15px var(--ui); letter-spacing: .8px; text-transform: uppercase; cursor: pointer; }
-.btn:hover { background: var(--teal-deep); }
-.btn:disabled { background: #a0c8cc; cursor: not-allowed; }
-.preview-card { padding: 22px 26px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.preview-card p { font-size: 14.5px; line-height: 1.6; max-width: 440px; color: #2c3e3e; }
-.btn-link { display: inline-block; background: var(--gold); color: var(--dark); text-decoration: none; border-radius: 50px; padding: 12px 22px; font: 700 14px var(--ui); letter-spacing: .5px; white-space: nowrap; }
-.btn-link:hover { background: #e9b92e; }
-fieldset.decide { border: 0; margin: 0 0 18px; padding: 0; }
-fieldset.decide legend { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 10px; }
-.opt { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
-.opt:has(input:checked) { border-color: var(--teal-dark); background: #f4fafa; }
-.opt input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal-dark); flex-shrink: 0; }
-.opt span { font-size: 14.5px; line-height: 1.5; }
-.opt small { display: block; color: var(--muted); font-size: 13px; }
-textarea.changes { width: 100%; min-height: 110px; border: 2px solid var(--border); border-radius: 10px; padding: 12px 14px; font: 15px/1.5 var(--ui); color: var(--dark); resize: vertical; margin: 4px 0 6px; }
-textarea.changes:focus { border-color: var(--teal); outline: none; }
-.changes-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-select.state { width: 100%; border: 2px solid var(--border); border-radius: 10px; padding: 12px 14px; font: 16px var(--ui); color: var(--dark); background: #fff; }
-select.state:focus { border-color: var(--teal); outline: none; }
-.taxq { margin-bottom: 18px; }
-.esign { background: #f4fafa; border: 2px solid var(--border); border-radius: 12px; padding: 14px 16px 2px; margin-bottom: 18px; }
-.esign .check { margin-bottom: 12px; }
-.esign .fine { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: -4px 0 12px 32px; }
-.inis { border: 0; margin: 0 0 18px; padding: 0; }
-.inis legend { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 4px; }
-.inis .hint { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
-.ini-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px 10px 14px; margin-bottom: 8px; }
-.ini-row.done { border-color: var(--teal-dark); background: #f4fafa; }
-.ini-row label { font-size: 14.5px; line-height: 1.4; }
-.ini-row a { display: block; font-size: 12.5px; color: var(--teal-dark); margin-top: 2px; }
-.ini-row input { width: 92px; flex-shrink: 0; border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; font: 600 22px 'Caveat', 'Brush Script MT', cursive; color: var(--teal-deep); text-align: center; text-transform: uppercase; }
-.ini-row input:focus { border-color: var(--teal); outline: none; }
-.doc .spot-flash { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-.signed-box { display: flex; gap: 14px; align-items: flex-start; padding: 20px 26px; background: #f2faf5; }
-.signed-box svg { flex-shrink: 0; margin-top: 2px; }
-.signed-box p { font-size: 14.5px; line-height: 1.6; }
-.signed-box .sig { font-family: 'Caveat', 'Brush Script MT', cursive; font-size: 28px; color: var(--teal-deep); line-height: 1.2; }
-.total { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; background: #f8fcfc; border-bottom: 1px solid var(--border); }
-.total .label { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; color: var(--teal-dark); }
-.total .amount { font-family: var(--display); font-size: 30px; }
-.monthly { padding: 12px 22px; font-size: 13.5px; color: var(--muted); border-bottom: 1px solid var(--border); line-height: 1.5; }
-.pay { padding: 24px 22px; }
-#payment-element { margin-bottom: 18px; }
-#express-checkout-element { margin-bottom: 14px; }
-.pay-btn { display: none; background: var(--teal); }
-.pay-btn:hover { background: var(--teal-dark); }
-.msg { color: #b0331f; font-size: 13.5px; margin-top: 12px; text-align: center; min-height: 1.2em; }
-.state { text-align: center; padding: 36px 24px; }
-.state h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin-bottom: 8px; }
-.state p { color: var(--muted); line-height: 1.6; }
-.note { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 10px; }
-.note a { color: var(--teal-dark); }
-@media (max-width: 560px) { .doc { padding: 18px 16px; max-height: 460px; } .sign, .signed-box { padding-left: 16px; padding-right: 16px; } }
-@media print { .hero, .sign, #payCard, .note, .scroll-hint, .card-head button { display: none !important; } .doc { max-height: none; overflow: visible; } .card { border: 0; } body { background: #fff; } }
+/* ── HERO ────────────────────────────────────────── */
+.hero-wrap {
+  background: linear-gradient(160deg, #6AABB0 0%, #5a9fa4 60%, #7abbbf 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-wrap::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -60px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(106,171,176,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero {
+  max-width: 1080px;
+  margin: auto;
+  padding: 100px 24px 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 22px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 em { font-style: italic; color: var(--gold); }
+
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.97);
+  line-height: 1.8;
+  max-width: 460px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.92);
+}
+
+/* hero visual — browser mockup */
+.hero-visual { position: relative; }
+
+.browser-mockup {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.15);
+  transform: perspective(800px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.4s ease;
+}
+.browser-mockup:hover { transform: perspective(800px) rotateY(-1deg) rotateX(1deg); }
+
+.browser-bar {
+  background: #f0f2f0;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid #e0e4e0;
+}
+.browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #e0604a; }
+.dot-y { background: #e5a24b; }
+.dot-g { background: #5dba5d; }
+.browser-url {
+  flex: 1;
+  background: white;
+  border: 1px solid #e0e4e0;
+  border-radius: 6px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #888;
+  margin-left: 8px;
+}
+.browser-content { padding: 20px; }
+.mock-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f2f0;
+}
+.mock-logo-bar { display: flex; align-items: center; gap: 6px; }
+.mock-logo-icon { width: 18px; height: 18px; background: var(--teal); border-radius: 3px; }
+.mock-logo-text { width: 60px; height: 8px; background: var(--teal-deep); border-radius: 2px; }
+.mock-nav-items { display: flex; gap: 8px; }
+.mock-nav-item { width: 28px; height: 6px; background: #d8ddd8; border-radius: 2px; }
+.mock-h1 { width: 80%; height: 10px; background: white; border-radius: 2px; margin-bottom: 6px; opacity: 0.9; }
+.mock-h1b { width: 60%; height: 10px; background: white; border-radius: 2px; margin-bottom: 12px; opacity: 0.7; }
+.mock-sub { width: 90%; height: 6px; background: rgba(255,255,255,0.4); border-radius: 2px; margin-bottom: 4px; }
+.mock-sub2 { width: 70%; height: 6px; background: rgba(255,255,255,0.4); border-radius: 2px; margin-bottom: 14px; }
+.mock-cta-btn { width: 80px; height: 22px; background: var(--gold); border-radius: 20px; }
+.mock-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.mock-card { background: var(--teal-light); border-radius: 6px; padding: 10px; border: 1px solid var(--border); }
+.mock-card-icon { width: 18px; height: 18px; background: var(--teal); border-radius: 4px; margin-bottom: 7px; }
+.mock-card-line { height: 5px; background: #c8dfe0; border-radius: 2px; margin-bottom: 4px; }
+.mock-card-line.short { width: 60%; }
+
+
+/* ── PATHS (under hero) ──────────────────────────── */
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.path-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.path-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.path-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--teal); }
+.path-card:hover::after { transform: scaleX(1); }
+.path-card h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--teal-deep);
+  margin-bottom: 8px;
+}
+.path-card .path-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.path-card p:last-child { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+
+/* ── PROBLEM SECTION ─────────────────────────────── */
+.pain-section { background: #6AABB0; position: relative; overflow: hidden; }
+.pain-inner {
+  max-width: 1080px;
+  margin: auto;
+  padding: 88px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.pain-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: white;
+  margin-bottom: 20px;
+}
+.pain-body { color: #ffffff; font-size: 16px; line-height: 1.8; margin-bottom: 16px; }
+.pain-body:last-child { margin-bottom: 0; }
+.pain-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.pain-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: background 0.2s;
+}
+.pain-item:hover { background: rgba(255,255,255,0.18); }
+.pain-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(245,200,66,0.2);
+  border: 2px solid rgba(245,200,66,0.65);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pain-icon .ico { width: 18px; height: 18px; }
+.pain-item-text strong { display: block; color: white; font-weight: 600; margin-bottom: 4px; font-size: 15px; }
+.pain-item-text span { color: rgba(255,255,255,0.94); font-size: 13.5px; line-height: 1.6; }
+
+
+/* ── SERVICES OVERVIEW ───────────────────────────── */
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.teaser-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 34px 28px 30px;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.teaser-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--teal); }
+.teaser-card.popular { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), var(--shadow-md); }
+.pkg-badge {
+  position: absolute;
+  top: -13px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.teaser-name { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--teal-deep); line-height: 1.2; margin-bottom: 6px; }
+.teaser-price { font-family: var(--serif); font-size: 42px; line-height: 1; color: var(--ink); margin-bottom: 14px; }
+.teaser-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+.teaser-more { text-align: center; margin-top: 44px; }
+.teaser-more p { margin-top: 18px; font-size: 14px; color: var(--text-muted); }
+.teaser-more p a { color: var(--teal-dark); font-weight: 600; }
+
+/* ── WHY ─────────────────────────────────────────── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.why-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.why-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.why-card h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--teal-deep); margin-bottom: 10px; }
+.why-card p { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+
+/* ── PROCESS ─────────────────────────────────────── */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 52px;
+  counter-reset: none;
+}
+.process-step {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.process-num {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold-dark);
+  margin-bottom: 14px;
+}
+.process-step h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.35; }
+.process-step p { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+.process-cta { text-align: center; margin-top: 48px; }
+.process-cta p { font-family: var(--serif); font-size: 24px; color: var(--teal-deep); margin-bottom: 18px; }
+.process-cta .btn-primary-lg { display: inline-flex; align-items: center; gap: 10px; }
+.process-cta .ico { width: 18px; height: 18px; stroke-width: 2.5; }
+
+
+/* ── PORTFOLIO ───────────────────────────────────── */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+.portfolio-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+.portfolio-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.portfolio-img { height: 220px; position: relative; overflow: hidden; }
+.portfolio-img.type-1 { background: linear-gradient(135deg, #eef1f8, #dde4f4); }
+.portfolio-img.type-2 { background: linear-gradient(135deg, #eef5ee, #d8ead8); }
+.portfolio-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: #f0f2f0;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+  border-bottom: 1px solid #e0e4e0;
+}
+.portfolio-bar .d { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.portfolio-bar .u {
+  flex: 1;
+  background: white;
+  border: 1px solid #e0e4e0;
+  border-radius: 4px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #888;
+  margin-left: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.portfolio-img img {
+  position: absolute;
+  top: 33px; left: 0;
+  width: 100%;
+  height: calc(100% - 33px);
+  object-fit: cover;
+  object-position: top;
+}
+.portfolio-info { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.portfolio-info h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; color: var(--teal-deep); margin-bottom: 4px; }
+.portfolio-type { font-size: 13px; color: var(--text-muted); }
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--teal-dark);
+  font-weight: 700;
+  margin-top: 14px;
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+.portfolio-link:hover { gap: 9px; }
+.portfolio-link .ico { width: 14px; height: 14px; stroke-width: 2.5; }
+
+
+/* ── AUDIT ───────────────────────────────────────── */
+.audit-card {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 56px 40px;
+  text-align: center;
+}
+.audit-card .section-sub { margin: 0 auto 28px; }
+.audit-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 28px;
+}
+.audit-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.audit-list .ico { width: 15px; height: 15px; color: var(--teal-dark); stroke-width: 3; }
+.audit-note { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
+
+
+/* ── TESTIMONIALS ────────────────────────────────── */
+.testimonials-wrap { background: #6AABB0; position: relative; overflow: hidden; }
+.testimonials-wrap::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 40px;
+  font-family: var(--serif);
+  font-size: 300px;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 52px;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: all 0.2s;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.20); transform: translateY(-2px); }
+.testimonial-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+.testimonial-quote {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ffffff;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+.av-blue { background: #4f7ac7; }
+.av-teal { background: var(--teal-dark); }
+.av-purple { background: #8b5cf6; }
+.author-name { font-size: 13px; font-weight: 600; color: white; }
+.author-biz { font-size: 12px; color: rgba(255,255,255,0.90); margin-top: 1px; }
+
+
+/* ── LEAVE A REVIEW ──────────────────────────────── */
+.review-form-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  margin-top: 52px;
+  max-width: 640px;
+}
+.review-field { margin-bottom: 18px; }
+.review-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--teal-dark);
+  margin-bottom: 7px;
+}
+.review-field input[type="text"],
+.review-field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #33484a;
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.review-field input[type="text"]:focus,
+.review-field textarea:focus { outline: none; border-color: var(--teal); }
+.review-field textarea { resize: vertical; min-height: 96px; }
+
+.star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.star-rating input { position: absolute; opacity: 0; pointer-events: none; }
+.star-rating label {
+  line-height: 1;
+  color: #d8ddd8;
+  cursor: pointer;
+  transition: color 0.15s;
+  margin-bottom: 0 !important;
+  display: inline-flex;
+}
+.star-rating label .ico { width: 30px; height: 30px; fill: currentColor; stroke: currentColor; stroke-width: 1; }
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label { color: var(--gold); }
+.star-rating input:focus-visible + label { outline: 3px solid rgba(245,200,66,0.9); outline-offset: 2px; border-radius: 4px; }
+
+.review-submit-btn {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 13px 30px;
+  border-radius: 50px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+.review-submit-btn:hover { background: #ffd54f; transform: translateY(-1px); }
+.review-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.review-status-msg { margin-top: 14px; font-size: 13px; line-height: 1.6; display: none; }
+.review-status-msg.show { display: block; }
+.review-status-msg.ok { color: var(--teal-dark); }
+.review-status-msg.err { color: #c0392b; }
+
+
+/* ── FAQ ─────────────────────────────────────────── */
+.faq-list { max-width: 780px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.faq-item[open] { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .ico { width: 20px; height: 20px; color: var(--teal-dark); transition: transform 0.2s; }
+.faq-item[open] summary .ico { transform: rotate(180deg); }
+.faq-item p { padding: 0 22px 20px; font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+
+
+/* ── ANIMATIONS ──────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-left > * { animation: fadeUp 0.6s ease both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-left > * { animation: none; }
+}
+
+
+/* ── HOME RESPONSIVE ─────────────────────────────── */
+@media (max-width: 1000px) {
+  .why-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 72px 24px 64px; }
+  .hero-visual { display: none; }
+  .pain-inner { grid-template-columns: 1fr; gap: 40px; }
+  .paths-grid, .teaser-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .teaser-grid { gap: 32px; }
+  .review-form-card { padding: 28px 22px; }
+  .audit-card { padding: 40px 22px; }
+}
+@media (max-width: 640px) {
+  .why-grid, .process-grid, .portfolio-grid { grid-template-columns: 1fr; }
+}
+
+/* ── SITE STARTER ────────────────────────────────── */
+.starter { background: var(--teal-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.starter-inner { max-width: 1080px; margin: auto; padding: 88px 24px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+.starter-tag { display: inline-flex; align-items: center; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; margin-bottom: 16px; }
+.starter-lead { font-size: 17px; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; }
+.starter .checks { margin-bottom: 26px; }
+.starter .checks li { font-size: 15px; color: var(--ink); }
+.starter .checks li::before { background-color: var(--white); }
+.starter-price { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.starter-price .amt { font-family: var(--serif); font-size: 52px; color: var(--ink); line-height: 1; }
+.starter-price span:last-child { font-size: 14px; color: var(--text-muted); max-width: 230px; line-height: 1.5; }
+.starter-note { margin-top: 18px; font-size: 14px; color: var(--text-muted); }
+.starter-note a { color: var(--teal-dark); font-weight: 600; }
+.starter-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.starter-steps li { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+.starter-steps .n { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: var(--serif); font-size: 21px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.starter-steps h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.starter-steps p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+.starter-for { max-width: 1080px; margin: auto; padding: 0 24px 88px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.for-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 26px 24px; }
+.for-card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--teal-deep); margin-bottom: 8px; }
+.for-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+@media (max-width: 900px) {
+  .starter-inner { grid-template-columns: 1fr; gap: 32px; padding: 64px 24px 28px; }
+  .starter-for { grid-template-columns: 1fr; padding-bottom: 64px; }
+}
+@media (max-width: 480px) { .starter-price { flex-direction: column; align-items: flex-start; gap: 6px; } }
+
+/* ── FAMILY TREE ─────────────────────────────────── */
+.ft-banner { background: var(--gold); color: var(--ink); }
+.ft-banner a { max-width: 1080px; margin: auto; padding: 11px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; line-height: 1.45; text-align: center; }
+.ft-banner a:hover { text-decoration: underline; }
+.ft-banner .ico { width: 20px; height: 20px; flex-shrink: 0; }
+.ft-banner s { opacity: .65; font-weight: 500; }
+.ft-banner .go { white-space: nowrap; border-bottom: 2px solid var(--ink); }
+.ft-wrap { background: var(--teal-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ft-inner { max-width: 1080px; margin: auto; padding: 88px 24px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+.ft-lead { font-size: 17px; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; }
+.ft-price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.ft-price .amt { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--ink); }
+.ft-price .was { font-family: var(--serif); font-size: 26px; color: var(--text-muted); text-decoration: line-through; }
+.ft-deadline { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+.ft-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.ft-steps li { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+.ft-steps .n { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: var(--serif); font-size: 21px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ft-steps h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.ft-steps p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+.ft-for { max-width: 1080px; margin: auto; padding: 0 24px 88px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) {
+  .ft-inner { grid-template-columns: 1fr; gap: 32px; padding: 64px 24px 28px; }
+  .ft-for { grid-template-columns: 1fr; padding-bottom: 64px; }
+  .ft-banner a { font-size: 13.5px; padding: 10px 16px; }
+}
 </style>
 </head>
 <body>
-<div class="hero">
-  <div class="badge">TEC Web Studio</div>
-  <h1 id="title">Complete your order</h1>
-  <p id="subtitle">Loading...</p>
-  <div class="steps" aria-label="Progress">
-    <div class="step current" id="step1"><span class="n">1</span><span id="step1Label">Read and sign</span></div>
-    <div class="step" id="step2"><span class="n">2</span><span id="step2Label">Pay in full</span></div>
-  </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 16c-3.9 0-7-2.6-7-6 0-3.4 3.1-6 7-6s7 2.6 7 6c0 3.4-3.1 6-7 6z"/><path d="M12 16v-5"/><path d="m12 13-2.5-2"/><path d="m12 11 2.5-2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></symbol>
+</svg>
+
+<!-- ── NAV ─────────────────────────────────────────── -->
+<header>
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="TEC_Web_Studio_logo.png" alt="TEC Web Studio" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="family-tree.html">Family Tree</a></li>
+      <li><a href="index.html#work">Our Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="audit.html" class="nav-cta">Get My Free Website Audit</a></li>
+    </ul>
+    <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" aria-current="page" onclick="toggleMenu()">Home</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="family-tree.html" onclick="toggleMenu()">Family Tree</a>
+  <a href="index.html#work" onclick="toggleMenu()">Our Work</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="audit.html" class="mobile-cta" onclick="toggleMenu()">Get My Free Website Audit</a>
 </div>
-<div class="wrap">
-  <div class="state" id="loading"><p>Loading your agreement...</p></div>
 
-  <div class="card" id="previewCard" hidden>
-    <div class="card-head"><span>Your preview</span></div>
-    <div class="preview-card">
-      <p>Here is the preview we designed from what you told us. Take a look, then approve it below when you sign, as it is or with a list of changes you'd like included.</p>
-      <a class="btn-link" id="previewLink" href="#" target="_blank" rel="noopener">Open my preview</a>
+<!-- ── FAMILY TREE BANNER (hidden automatically after the holiday window) ── -->
+<div class="ft-banner" id="ftBanner" hidden>
+  <a href="family-tree.html">
+    <svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>
+    <span>Family Tree Build for <strong>$<span id="ftBannerPrice">499</span></strong> <s>$<span id="ftBannerWas">799</span></s>. Reserve with a $<span id="ftBannerDep">125</span> deposit by <span id="ftBannerEnds">December 31</span>.</span>
+    <span class="go">See details</span>
+  </a>
+</div>
+
+<!-- ── 1. HERO ──────────────────────────────────────── -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <h1>Your Business Deserves a Website <em>That Works.</em></h1>
+      <p class="hero-sub">Professional, affordable websites for small businesses—designed to look great, build trust, and make it easy for customers to contact you.</p>
+      <div class="hero-actions">
+        <a href="audit.html" class="btn-primary">Get My Free Website Audit</a>
+        <a href="#work" class="btn-ghost">
+          View Our Work
+          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <p class="hero-note">Websites starting at $299</p>
     </div>
-  </div>
 
-  <div class="card" id="sampleCard" hidden>
-    <div class="card-head"><span>Your sample</span></div>
-    <div class="preview-card">
-      <p id="sampleText"></p>
-      <a class="btn-link" id="sampleLink" href="#" target="_blank" rel="noopener">Open my sample</a>
-    </div>
-  </div>
-
-  <div class="card" id="agreeCard" hidden>
-    <div class="card-head"><span>Your agreement</span><button type="button" id="printBtn">Print or save</button></div>
-    <div class="doc" id="doc" tabindex="0" aria-label="Website Services Agreement"></div>
-    <div class="scroll-hint" id="scrollHint">Scroll to read the whole agreement.</div>
-    <form class="sign" id="signForm" novalidate>
-      <fieldset class="decide" id="decide" hidden>
-        <legend>Approve your preview</legend>
-        <label class="opt"><input type="radio" name="decision" value="as_is"><span><strong>I approve the preview</strong><small>Build my full website as shown.</small></span></label>
-        <label class="opt"><input type="radio" name="decision" value="with_changes"><span><strong>I approve the preview, with these changes</strong><small>Include my list of changes in the full build.</small></span></label>
-        <div id="changesWrap" hidden>
-          <label class="lab" for="changes">Changes to include</label>
-          <textarea class="changes" id="changes" maxlength="3000" placeholder="For example: make the header darker, use our new logo, move the reviews above the services."></textarea>
-          <p class="changes-note">This is your one list of changes for the preview. We'll include them in your full build, and your package's revision rounds apply to the finished website.</p>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <span class="browser-dot dot-r"></span>
+          <span class="browser-dot dot-y"></span>
+          <span class="browser-dot dot-g"></span>
+          <div class="browser-url">yourclientbusiness.com</div>
         </div>
-      </fieldset>
-      <div class="taxq" id="taxq" hidden>
-        <label class="lab" for="taxState" id="taxLabel">Where do you live?</label>
-        <select class="state" id="taxState"></select>
-        <p class="changes-note" id="taxHint" style="margin-top:6px;"></p>
+        <div class="browser-content">
+          <div class="mock-topbar">
+            <div class="mock-logo-bar">
+              <div class="mock-logo-icon"></div>
+              <div class="mock-logo-text"></div>
+            </div>
+            <div class="mock-nav-items">
+              <div class="mock-nav-item"></div>
+              <div class="mock-nav-item"></div>
+              <div class="mock-nav-item"></div>
+            </div>
+          </div>
+          <div style="background:linear-gradient(135deg,#6AABB0,#7abbbf);border-radius:8px;padding:18px;margin-bottom:14px;">
+            <div class="mock-h1"></div>
+            <div class="mock-h1b"></div>
+            <div class="mock-sub"></div>
+            <div class="mock-sub2"></div>
+            <div class="mock-cta-btn"></div>
+          </div>
+          <div class="mock-cards">
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+          </div>
+        </div>
       </div>
-      <div class="esign">
-        <label class="check"><input type="checkbox" id="esign"><span>I agree to sign and receive this agreement and related records <strong>electronically</strong>.</span></label>
-        <p class="fine">You can ask for a paper copy at any time, and you can withdraw this consent in writing (Section 18). You need a device that can open and save web pages or PDFs. We email you a copy when you sign.</p>
-      </div>
-      <fieldset class="inis" id="inis" hidden>
-        <legend>Initial these sections</legend>
-        <p class="hint">Type your initials to show you have read each of these sections. They appear in the agreement next to the section.</p>
-        <div id="iniRows"></div>
-      </fieldset>
-      <label class="check"><input type="checkbox" id="agree"><span>I have read and agree to the TEC Web Studio <span id="docTitle">General Web Services Agreement</span> (version <span id="ver"></span>), including the Order Summary and the sections I initialed.</span></label>
-      <label class="lab" for="sigName">Type your full name to sign</label>
-      <input class="name" type="text" id="sigName" maxlength="120" autocomplete="name">
-      <div class="sig-preview" id="sigPreview" aria-hidden="true"></div>
-      <p class="sig-caption">Typing your name and selecting Sign agreement is your legal signature. We save your name, initials, the time, and your IP address with the signed agreement, and email a copy to you.</p>
-      <button type="submit" class="btn" id="signBtn">Sign agreement</button>
-      <div class="msg" id="signMsg" role="alert"></div>
-    </form>
-    <div class="signed-box" id="signedBox" hidden>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
-      <div><p class="sig" id="signedName"></p><p>Signed <span id="signedWhen"></span>. A copy was emailed to you.</p><p id="signedDecision" hidden></p></div>
     </div>
   </div>
-
-  <div class="card" id="payCard" hidden>
-    <div class="card-head"><span>Payment</span></div>
-    <div class="total"><div class="label" id="totalLabel">Total</div><div class="amount" id="total"></div></div>
-    <div class="monthly" id="monthly" hidden></div>
-    <div class="pay" id="paySection">
-      <div class="state" id="payLoading"><p>Loading secure payment form...</p></div>
-      <div id="express-checkout-element"></div>
-      <div id="payment-element"></div>
-      <button type="button" class="btn pay-btn" id="payBtn">Pay</button>
-      <div class="msg" id="msg" role="alert"></div>
-    </div>
-  </div>
-
-  <p class="note">Payments are processed securely by Stripe. Questions? Email <a href="mailto:info@tecwebstudio.com">info@tecwebstudio.com</a>.</p>
-  <p class="note">&copy; 2026 TEC Web Studio LLC</p>
 </div>
 
-<script src="https://js.stripe.com/v3/"></script>
+<!-- ── 2. NO WEBSITE / OUTDATED / NEED EVERYTHING ───── -->
+<section class="section" id="paths">
+  <div class="section-head-center">
+    <h2 class="section-title">No Website? Outdated Website?<br>We've Got You.</h2>
+  </div>
+  <div class="paths-grid">
+    <div class="path-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+      <h3>Starting From Scratch</h3>
+      <p class="path-q">Don't have a website yet?</p>
+      <p>We'll create a professional online presence that gives your customers a place to learn about your business, explore your services, and get in touch.</p>
+    </div>
+    <div class="path-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+      <h3>Ready for a Refresh?</h3>
+      <p class="path-q">Already have a website but it's outdated?</p>
+      <p>We'll modernize your existing website, improve the layout and user experience, and give your brand a fresh look.</p>
+    </div>
+    <div class="path-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+      <h3>Need Everything Handled?</h3>
+      <p class="path-q">Don't have the time to build it yourself?</p>
+      <p>We'll handle the design, content, branding, and launch so you can focus on running your business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 3. THE PROBLEM ───────────────────────────────── -->
+<div class="pain-section">
+  <div class="pain-inner">
+    <div>
+      <h2 class="pain-title">Your Website Shouldn't Make Customers Work.</h2>
+      <p class="pain-body">When someone finds your business online, you only have a few seconds to make a good impression.</p>
+      <p class="pain-body">If your website is outdated, difficult to navigate, slow, or missing important information, potential customers may move on to the next business.</p>
+      <p class="pain-body">TEC Web Studio creates clean, professional websites that make it easy for people to understand what you offer—and take the next step.</p>
+    </div>
+    <ul class="pain-list">
+      <li class="pain-item">
+        <div class="pain-icon"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></div>
+        <div class="pain-item-text">
+          <strong>Clear Information</strong>
+          <span>Make it easy for visitors to understand what you offer.</span>
+        </div>
+      </li>
+      <li class="pain-item">
+        <div class="pain-icon"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></div>
+        <div class="pain-item-text">
+          <strong>Professional Design</strong>
+          <span>Build trust with a modern, polished online presence.</span>
+        </div>
+      </li>
+      <li class="pain-item">
+        <div class="pain-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <div class="pain-item-text">
+          <strong>Easy Contact</strong>
+          <span>Give customers a simple way to call, message, book, or request a quote.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── 4. SERVICES OVERVIEW ─────────────────────────── -->
+<section class="section" id="what-we-do">
+  <div class="section-head-center">
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-sub">Whether you need a simple website or a complete online presence, choose the option that fits your business.</p>
+  </div>
+
+  <div class="teaser-grid">
+    <div class="teaser-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+      <h3 class="teaser-name">Quick Start</h3>
+      <div class="teaser-price">$299</div>
+      <p class="teaser-desc">For businesses that need a professional online presence.</p>
+    </div>
+    <div class="teaser-card popular">
+      <div class="pkg-badge"><svg class="ico fill" width="12" height="12" aria-hidden="true"><use href="#i-star"/></svg> Most Popular</div>
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+      <h3 class="teaser-name">Business Website</h3>
+      <div class="teaser-price">$599</div>
+      <p class="teaser-desc">For businesses ready to turn their website into a stronger part of their business.</p>
+    </div>
+    <div class="teaser-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+      <h3 class="teaser-name">Complete Brand + Website</h3>
+      <div class="teaser-price">$799</div>
+      <p class="teaser-desc">For businesses that want everything handled for them.</p>
+    </div>
+  </div>
+
+  <div class="teaser-more">
+    <a href="services.html" class="btn-primary-lg btn-arrow">See Services &amp; Pricing <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ── FAMILY TREE ─────────────────────────────────── -->
+<section class="ft-wrap" id="family-tree">
+  <div class="ft-inner">
+    <div>
+      <span class="starter-tag">Family Tree Build</span>
+      <h2 class="section-title">Your Family's Story, Together in One Place</h2>
+      <p class="ft-lead">We build a family tree website for your family: a place for names, photos, and the stories you want to keep, shared with the people you choose. It also makes a meaningful gift.</p>
+      <div class="ft-price" id="ftPriceRow"><span class="amt">$<span id="ftPrice">499</span></span><span class="was" id="ftWas">$799</span></div>
+      <p class="ft-deadline" id="ftDeadline">Holiday price when you reserve with a $125 deposit by December 31. The deposit is non-refundable and is applied to your total. Your build can finish after the new year.</p>
+      <a href="family-tree.html" class="btn-primary-lg btn-arrow">Request Your Family Tree <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ol class="ft-steps">
+      <li><span class="n">1</span><div><h3>Tell us about your family</h3><p>Fill out the request form and pay the $125 deposit to reserve your build slot.</p></div></li>
+      <li><span class="n">2</span><div><h3>Review your sample</h3><p>We send you a sample to look over. Approve it as it is, or send us a list of changes.</p></div></li>
+      <li><span class="n">3</span><div><h3>Pay the balance and we finish</h3><p>Sign the agreement, pay the balance, and we complete your family tree website.</p></div></li>
+    </ol>
+  </div>
+  <div class="ft-for">
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div>
+      <h3>Keep it private</h3>
+      <p>Choose a password-protected tree so only the family members you share it with can see it.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></div>
+      <h3>Share the cost</h3>
+      <p>Siblings and relatives can split the cost, which makes it an easy gift for the whole family.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></div>
+      <h3>Built for your family</h3>
+      <p>Your tree is designed around your family, with the names, photos, and stories you want to keep.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 6. WHY TEC WEB STUDIO ─────────────────────────── -->
+<!-- ── SITE STARTER ─────────────────────────────────── -->
+<section class="starter" id="site-starter">
+  <div class="starter-inner">
+    <div class="starter-copy">
+      <span class="starter-tag">Site Starter</span>
+      <h2 class="section-title">A Real Website, as Easy as <span style="white-space:nowrap;">1, 2, 3, 4</span></h2>
+      <p class="starter-lead">Need a simple, professional home online? Site Starter is a one-page website you set up yourself in minutes. It's perfect for marketing your business, or for moving off Facebook and onto a page of your own.</p>
+      <ul class="checks">
+        <li>Your own web address, included for a year</li>
+        <li>Hosting and setup handled for you</li>
+        <li>Edit your page any time during your plan</li>
+        <li>Looks great on phones, tablets, and computers</li>
+        <li>Social media icons in your colors</li>
+      </ul>
+      <div class="starter-price"><span class="amt">$50</span><span>for your first year, with your own web address included</span></div>
+      <a href="starter-checkout.html" class="btn-primary-lg btn-arrow">Get Site Starter <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="starter-note">Need forms, more pages, or a custom design? <a href="services.html">See our full website packages</a>.</p>
+    </div>
+    <ol class="starter-steps">
+      <li><span class="n">1</span><div><h3>Pick what goes on your page</h3><p>About you, what you offer, customer reviews, and photos. Just switch on what you need.</p></div></li>
+      <li><span class="n">2</span><div><h3>Choose your look</h3><p>Pick your colors and fonts from designs that look great on every screen.</p></div></li>
+      <li><span class="n">3</span><div><h3>Add your details</h3><p>Type in your business name, contact info, and social links. Your page saves as you go.</p></div></li>
+      <li><span class="n">4</span><div><h3>Publish</h3><p>Send it to us and we put it online at your own web address. Come back any time to make changes.</p></div></li>
+    </ol>
+  </div>
+  <div class="starter-for">
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
+      <h3>Marketing your business</h3>
+      <p>Put a professional link on your business cards, flyers, ads, and posts, so people land somewhere that builds trust.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></div>
+      <h3>Moving off Facebook</h3>
+      <p>Own your online home. Get a page you control, with your own address, instead of renting space on someone else's platform.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></div>
+      <h3>Starting fast</h3>
+      <p>Skip the waiting and the back-and-forth. Set it up in one sitting, on your own schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="section-head-center">
+    <h2 class="section-title">Why TEC Web Studio?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-dollar"/></svg></div>
+      <h3>Affordable</h3>
+      <p>Professional websites without the traditional agency price tag.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></div>
+      <h3>Personal</h3>
+      <p>Work directly with the person building your website—not a giant agency.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-filecheck"/></svg></div>
+      <h3>Straightforward</h3>
+      <p>Clear packages, clear pricing, and no confusing contracts.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon-tile"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
+      <h3>Built Around Your Business</h3>
+      <p>Your website is designed around your business, your customers, and your goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 7. PROCESS ───────────────────────────────────── -->
+<div class="bg-tint" id="process">
+  <div class="section">
+    <div class="section-head-center">
+      <h2 class="section-title">From Idea to Online in 4 Simple Steps</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3>Tell Us About Your Business</h3>
+        <p>We'll learn about your business, your customers, and what you want your website to accomplish.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3>We Design</h3>
+        <p>We create a professional website based on your business and brand.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3>You Review</h3>
+        <p>You review the website and provide your feedback.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <h3>We Launch</h3>
+        <p>Once everything is approved, we get your website ready to go live.</p>
+      </div>
+    </div>
+    <div class="process-cta">
+      <p>Ready to get started?</p>
+      <a href="audit.html" class="btn-primary-lg">Get My Free Website Audit <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ── 8. PORTFOLIO ─────────────────────────────────── -->
+<section id="work" class="section">
+  <div class="section-head-center">
+    <h2 class="section-title">See What We've Built</h2>
+    <p class="section-sub">A professional website can completely change how customers see your business.</p>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-img type-1">
+        <div class="portfolio-bar">
+          <span class="d" style="background:#e0604a;"></span><span class="d" style="background:#e5a24b;"></span><span class="d" style="background:#5dba5d;"></span>
+          <span class="u">sjchristianchurch.com/</span>
+        </div>
+        <img src="sjchristianchurch-preview.webp" alt="St. John's Christian Church website">
+      </div>
+      <div class="portfolio-info">
+        <h3>St. John's Christian Church</h3>
+        <p class="portfolio-type">Website Design &amp; Development, Custom Admin &amp; Online Store</p>
+        <a href="https://www.sjchristianchurch.com/" target="_blank" rel="noopener" class="portfolio-link">
+          View Project
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="portfolio-card">
+      <div class="portfolio-img type-1">
+        <div class="portfolio-bar">
+          <span class="d" style="background:#e0604a;"></span><span class="d" style="background:#e5a24b;"></span><span class="d" style="background:#5dba5d;"></span>
+          <span class="u">fourlanternsfarm.com</span>
+        </div>
+        <img src="fourlanternsfarm-preview.webp" alt="Four Lanterns Farm website">
+      </div>
+      <div class="portfolio-info">
+        <h3>Four Lanterns Farm</h3>
+        <p class="portfolio-type">Website Design &amp; Development, Custom Admin &amp; Online Ticketing</p>
+        <a href="https://www.fourlanternsfarm.com" target="_blank" rel="noopener" class="portfolio-link">
+          View Project
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="portfolio-card">
+      <div class="portfolio-img type-1">
+        <div class="portfolio-bar">
+          <span class="d" style="background:#e0604a;"></span><span class="d" style="background:#e5a24b;"></span><span class="d" style="background:#5dba5d;"></span>
+          <span class="u">rewirededucationgroup.com</span>
+        </div>
+        <img src="rewired-preview.webp" alt="Rewired Education Group website">
+      </div>
+      <div class="portfolio-info">
+        <h3>Rewired Education Group</h3>
+        <p class="portfolio-type">Website Design &amp; Development</p>
+        <a href="https://www.rewirededucationgroup.com" target="_blank" rel="noopener" class="portfolio-link">
+          View Project
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-img type-1">
+        <div class="portfolio-bar">
+          <span class="d" style="background:#e0604a;"></span><span class="d" style="background:#e5a24b;"></span><span class="d" style="background:#5dba5d;"></span>
+          <span class="u">mawulipomary.com</span>
+        </div>
+        <img src="mawulipomary.png" alt="Mawuli Pomary personal portfolio website">
+      </div>
+      <div class="portfolio-info">
+        <h3>Mawuli Pomary</h3>
+        <p class="portfolio-type">Website Design &amp; Development</p>
+        <a href="https://www.mawulipomary.com" target="_blank" rel="noopener" class="portfolio-link">
+          View Project
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-img type-2">
+        <div class="portfolio-bar">
+          <span class="d" style="background:#e0604a;"></span><span class="d" style="background:#e5a24b;"></span><span class="d" style="background:#5dba5d;"></span>
+          <span class="u">xindiesamazinghandsllc.com</span>
+        </div>
+        <img src="xindies.png" alt="Xindies Amazing Hands LLC website">
+      </div>
+      <div class="portfolio-info">
+        <h3>Xindies Amazing Hands LLC</h3>
+        <p class="portfolio-type">Website Design &amp; Development</p>
+        <a href="https://www.xindiesamazinghandsllc.com" target="_blank" rel="noopener" class="portfolio-link">
+          View Project
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 9. FREE WEBSITE AUDIT ────────────────────────── -->
+<section class="section" id="audit" style="padding-top:24px;">
+  <div class="audit-card">
+    <h2 class="section-title">Not Sure What's Wrong With Your Website?</h2>
+    <p class="section-sub">We'll take a look at your current website and show you what could be improved. We'll look at things like:</p>
+    <ul class="audit-list">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Mobile experience</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Design &amp; branding</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Navigation</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Calls-to-action</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Customer experience</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Basic SEO</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Contact options</li>
+    </ul>
+    <p class="audit-note">No pressure. No obligation. Just practical feedback you can use.</p>
+    <a href="audit.html" class="btn-primary-lg">Get My Free Website Audit</a>
+  </div>
+</section>
+
+<!-- ── 10. TESTIMONIALS ─────────────────────────────── -->
+<div class="testimonials-wrap">
+  <div class="section">
+    <p class="section-eyebrow" style="color:var(--gold);">Client Feedback</p>
+    <h2 class="section-title" style="color:white;">What Our Clients Say</h2>
+    <div class="testimonials-grid" id="testimonialsGrid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+        </div>
+        <p class="testimonial-quote">"Within two weeks of launching, we had three new customers reach out through the site. It basically paid for itself immediately."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-blue">AH</div>
+          <div>
+            <p class="author-name">A.H.C.</p>
+            <p class="author-biz">The CCG, Massachusetts</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+        </div>
+        <p class="testimonial-quote">"We were so embarrassed to share our old website. Now we actually send it to customers when they ask. It looks exactly like we hoped and I'm so grateful that TEC Web Studio presented me with such reasonable pricing. That was one of my biggest concerns with getting a professionally made website. Im so grateful and love sharing my site with everyone I meet!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-teal">CL</div>
+          <div>
+            <p class="author-name">Cindy</p>
+            <p class="author-biz">Entrepreneur, Texas</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+        </div>
+        <p class="testimonial-quote">"Straightforward, no nonsense. They did what they said, on time, at the price quoted. The site looks professional. Happy customer."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-purple">LD</div>
+          <div>
+            <p class="author-name">LD Manager</p>
+            <p class="author-biz">Liquid Dough, U.S.</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>
+        </div>
+        <p class="testimonial-quote">"TEC Web Studio works quickly and offers reasonable pricing. They understood my vision and didn't just build a website, but they brought my ideas to life in a way that felt authentic to our brand. It was a professional, responsive, smooth and a stress-free process. Highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-blue">OB</div>
+          <div>
+            <p class="author-name">Octavia B.</p>
+            <p class="author-biz">SDW Therapy, Connecticut</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LEAVE A REVIEW ───────────────────────────────── -->
+<div class="bg-white">
+  <div class="section" style="padding-top:64px;padding-bottom:64px;">
+    <p class="section-eyebrow">Share Your Experience</p>
+    <h2 class="section-title">Worked with us?<br>Leave a <em>review</em></h2>
+    <p class="section-sub" style="margin-top:12px;">Reviews of 3 stars and up are shown above automatically. Anything below that goes straight to us, privately.</p>
+
+    <form id="reviewForm" class="review-form-card">
+      <div class="review-field">
+        <label for="reviewName">Your name</label>
+        <input type="text" id="reviewName" name="name" required maxlength="80" placeholder="Jane Smith">
+      </div>
+      <div class="review-field">
+        <label for="reviewBusiness">Business / location (optional)</label>
+        <input type="text" id="reviewBusiness" name="business" maxlength="80" placeholder="Smith Family Dentistry, Ohio">
+      </div>
+      <div class="review-field">
+        <label id="ratingLabel">Rating</label>
+        <div class="star-rating" id="starRating" role="radiogroup" aria-labelledby="ratingLabel">
+          <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></label>
+          <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></label>
+          <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></label>
+          <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></label>
+          <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></label>
+        </div>
+      </div>
+      <div class="review-field">
+        <label for="reviewQuote">Your review</label>
+        <textarea id="reviewQuote" name="quote" required maxlength="500" placeholder="Tell us how it went..."></textarea>
+      </div>
+      <button type="submit" class="review-submit-btn" id="reviewSubmitBtn">Submit Review</button>
+      <p class="review-status-msg" id="reviewStatusMsg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ── 11. FAQ ──────────────────────────────────────── -->
+<section class="section" id="faq">
+  <div class="section-head-center">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>How long does a website take? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Most projects can be completed within 7–14 days, depending on the size of the project, revisions, and how quickly content and feedback are provided.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need to provide the website content? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>You can provide your own content, or choose our Complete Brand + Website package and we'll help create the content for you.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you work with businesses outside my area? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Yes. TEC Web Studio works with businesses remotely, so you don't have to be local to work with us.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can you redesign my existing website? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Yes. If your current website needs a fresh start, we'll rebuild it on one of our packages. Most redesigns fit our Business Website package, and a free website audit is a great place to begin.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you maintain websites after they're launched? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Yes. Maintenance is included for a limited period with our packages, and ongoing maintenance can be discussed after your included period.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does the Family Tree Build deposit work? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>A $125 deposit reserves your build slot. If you pay it by December 31, you keep the holiday price of $499, even if your build finishes after the new year. The deposit is non-refundable and is applied to your total, so your balance is $374 plus any sales tax, due after you approve your sample. From January 1 the price is $799.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can my family tree be private? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Yes. You can choose a private, password-protected tree, and siblings or relatives are welcome to split the cost.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What if I don't know what kind of website I need? <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>That's exactly what the free consultation is for. We'll look at your business and help determine which option makes sense for you.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ── 12. FINAL CTA ────────────────────────────────── -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to Give Your Business a Better Online Presence?</h2>
+    <p class="cta-sub">Whether you're starting from scratch or your current website needs a refresh, TEC Web Studio can help.</p>
+    <div class="cta-actions">
+      <a href="audit.html" class="btn-primary-lg">Get My Free Website Audit</a>
+      <a href="services.html" class="btn-outline-light">View Pricing</a>
+    </div>
+    <p class="cta-note">Websites starting at $299</p>
+  </div>
+</div>
+
+<!-- ── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">TEC Web Studio</p>
+      <p>Professional websites for small businesses.</p>
+      <a href="index.html" class="footer-logo"><img src="TEC_Web_Studio_logo.png" alt="TEC Web Studio logo"></a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Footer navigation">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="family-tree.html">Family Tree</a></li>
+        <li><a href="index.html#work">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="audit.html">Free Website Audit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Social</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/profile.php?id=61577660798341" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a></li>
+        <li><a href="https://www.instagram.com/tecweb_studio/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a></li>
+        <li><a href="https://www.linkedin.com/company/tec-web-studio/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TEC Web Studio LLC. All rights reserved. &middot; <a href="privacy.html" style="color: white; text-decoration: none;">Privacy Policy</a> &middot; <a href="service-agreement.html" style="color: white; text-decoration: none;">Website Services Agreement</a> &middot; <a href="site-starter-terms.html" style="color: white; text-decoration: none;">Site Starter Agreement</a></span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
 <script>
-(function () {
-  var stripe = Stripe('pk_live_51TDUtoFUlbNwdF4YaCjZiGbEobOmm5XKIUzt6T1zQeMgMdZpzKHLjqaRf92xhJYWz05kwDUAoktYWDxGVxx32Z7n00IGkV75LZ');
-  var API = 'https://api.tecwebstudio.com';
-  var ROUTES = { info: '/special/pay-info', sign: '/special/sign', intent: '/special/pay-intent', complete: '/special/pay-complete' };
-  var DONE_TEXT = 'Your payment went through and your receipt is on its way by email. We\'ll let you know as soon as it\'s ready to share.';
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var params = new URLSearchParams(location.search);
-  var t = params.get('t') || '', elements = null, clientSecret = null, info = null;
+  // ── REVIEWS: submit + auto-populate ──────────────────────
+  // Your Cloudflare Worker (replaces the Apps Script URL)
+  const API = 'https://api.tecwebstudio.com';
 
-  function post(path, body) { return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(json); }
-  function json(r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }, function () { return { ok: false, j: {} }; }); }
-  function showState(title, text) {
-    $('loading').innerHTML = '<h2>' + esc(title) + '</h2><p>' + text + '</p>';
-    $('loading').hidden = false;
-  }
-  function payState(title, text) { $('paySection').innerHTML = '<div class="state"><h2>' + esc(title) + '</h2><p>' + text + '</p></div>'; }
-  function setStep(n) {
-    $('step1').className = 'step ' + (n > 1 ? 'done' : 'current');
-    $('step2').className = 'step ' + (n > 2 ? 'done' : n === 2 ? 'current' : '');
+  const AVATAR_CLASSES = ['av-blue', 'av-teal', 'av-purple'];
+
+  function initialsFor(name) {
+    if (!name) return '??';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
-  function complete(piId) {
-    payState('Finishing up...', 'Payment received. Confirming your order...');
-    function attempt(left) {
-      post(ROUTES.complete, { paymentIntentId: piId }).then(function (x) {
-        if (x.j && x.j.ok) { setStep(3); payState('Thank you!', DONE_TEXT); }
-        else if (left > 1) setTimeout(function () { attempt(left - 1); }, 2500);
-        else payState('Payment received!', 'Your payment went through. If you don\'t get a receipt soon, just email <a href="mailto:info@tecwebstudio.com">info@tecwebstudio.com</a> and we\'ll sort it out.');
-      }).catch(function () { if (left > 1) setTimeout(function () { attempt(left - 1); }, 2500); });
+  function starsSvg(count) {
+    let out = '';
+    const full = Math.max(0, Math.min(5, Math.round(count)));
+    for (let i = 0; i < full; i++) {
+      out += '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 1l1.55 3.6L12.5 5l-2.75 2.56.76 3.94L7 9.6l-3.51 1.9.76-3.94L1.5 5l3.95-.4L7 1z" fill="#F5C842"/></svg>';
     }
-    attempt(3);
+    return out;
   }
 
-  // Returning from a redirect-based payment method (bank redirects, Klarna, etc.)
-  if (params.get('payment') === 'complete' && params.get('payment_intent_client_secret')) {
-    $('title').textContent = 'Thank you!'; $('subtitle').textContent = ''; setStep(2);
-    $('loading').hidden = true; $('payCard').hidden = false;
-    stripe.retrievePaymentIntent(params.get('payment_intent_client_secret')).then(function (r) {
-      if (r.paymentIntent && r.paymentIntent.status === 'succeeded') complete(r.paymentIntent.id);
-      else payState('Payment not completed', 'The payment didn\'t go through. Use the link in your email to try again.');
-    });
-    return;
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
   }
 
-  fetch(API + ROUTES.info + '?t=' + encodeURIComponent(t)).then(json).then(function (x) {
-    if (!x.ok || !x.j.ok) { $('subtitle').textContent = ''; showState('Link not found', esc((x.j && x.j.message) || 'This link isn\'t valid.')); return; }
-    info = x.j;
-    $('title').textContent = info.label || info.productName || 'Your agreement';
-    $('subtitle').textContent = 'Hi ' + (info.fullName || 'there') + '! Read and sign your agreement, then pay below.';
-    $('doc').innerHTML = info.agreementHtml;   // built by the Worker from escaped values
-    if (info.previewUrl) {
-      $('previewLink').href = info.previewUrl; $('previewCard').hidden = false;
-      $('decide').hidden = false; $('step1Label').textContent = 'Approve preview and sign';
-      $('subtitle').textContent = 'Hi ' + (info.fullName || 'there') + '! Look at your preview, approve it and sign, then pay below.';
-    }
-    if (info.deposit) { $('totalLabel').textContent = 'Balance due'; $('step2Label').textContent = 'Pay the balance'; $('subtitle').textContent = 'Hi ' + (info.fullName || 'there') + '! Your ' + info.deposit + ' deposit is in. Read and sign your agreement, then pay the balance below.'; }
-    if (info.sampleUrl) {
-      $('sampleLink').href = info.sampleUrl; $('sampleCard').hidden = false;
-      $('sampleText').textContent = info.sampleDecision === 'with_changes' ? 'You approved your sample with changes. Your list is included in the agreement below and in your full build.'
-        : info.sampleDecision === 'as_is' ? 'You approved your sample as it is. The agreement below is for the full build.' : 'This is the sample we designed for you.';
-    }
-    $('ver').textContent = info.version;
-    if (info.title) $('docTitle').textContent = info.title;
-    renderInitials(info.initialSpots || []);
-    setupTaxQuestion(info.taxQuestion);
-    if (info.waitingForStudio && !info.signed) { $('signForm').hidden = true; $('scrollHint').textContent = 'TEC Web Studio has not signed this agreement yet. We\'ll email you when it\'s ready.'; }
-    $('total').textContent = info.total;
-    if (info.monthly) { $('monthly').hidden = false; $('monthly').textContent = 'Plus Website Care: ' + info.monthly + '. Nothing monthly is charged today. We\'ll email you when it starts.'; }
-    $('loading').hidden = true;
-    $('agreeCard').hidden = false;
-    if (info.signed) showSigned(info.signed);
-    if (info.paid) { setStep(3); $('subtitle').textContent = 'This order is signed and paid. Thank you!'; $('payCard').hidden = false; payState('Already paid', 'This order is paid. Your signed agreement and receipt were emailed to you.'); return; }
-    if (info.signed) startPayment();
-  }).catch(function () { showState('Can\'t connect', 'Check your connection and refresh the page.'); });
+  function buildReviewCard(review, idx) {
+    const avatarClass = AVATAR_CLASSES[idx % AVATAR_CLASSES.length];
+    const initials = initialsFor(review.name);
+    const location = review.business ? escapeHtml(review.business) : '';
 
-  $('doc').addEventListener('scroll', function () {
-    var d = $('doc'); if (d.scrollTop + d.clientHeight >= d.scrollHeight - 40) $('scrollHint').textContent = 'You\'ve reached the end of the agreement.';
-  });
-  $('printBtn').addEventListener('click', function () { window.print(); });
-  $('sigName').addEventListener('input', function () { $('sigPreview').textContent = this.value; });
-  var spots = [];
-  function setupTaxQuestion(q) {
-    if (!q) return;
-    var keys = Object.keys(q.states || {}).sort(function (a, b) { return a === 'CT' ? -1 : b === 'CT' ? 1 : a === 'XX' ? 1 : b === 'XX' ? -1 : q.states[a].localeCompare(q.states[b]); });
-    $('taxState').innerHTML = '<option value="">Choose a state</option>' + keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(q.states[k]) + '</option>'; }).join('');
-    $('taxState').value = q.state || '';
-    $('taxLabel').textContent = q.label || 'Where do you live?';
-    $('taxHint').textContent = q.hint || '';
-    $('taxq').hidden = !!q.locked;
-  }
-  $('taxState').addEventListener('change', function () {
-    var q = info && info.taxQuestion, sel = this; if (!q || !sel.value) return;
-    sel.disabled = true; $('signMsg').textContent = 'Updating your total...';
-    post(q.route, { t: t, state: sel.value }).then(function (x) {
-      sel.disabled = false;
-      if (!x.j || !x.j.ok) { $('signMsg').textContent = (x.j && x.j.message) || 'Something went wrong. Please try again.'; return; }
-      $('signMsg').textContent = '';
-      q.state = sel.value; info.total = x.j.total; $('total').textContent = x.j.total;
-      if (x.j.agreementHtml) { $('doc').innerHTML = x.j.agreementHtml; }
-    }).catch(function () { sel.disabled = false; $('signMsg').textContent = 'Can\'t connect. Check your connection and try again.'; });
-  });
-  function cleanIni(v) { return String(v || '').replace(/[\s.\-']/g, '').toUpperCase(); }
-  function renderInitials(list) {
-    spots = list;
-    $('inis').hidden = !list.length;
-    $('iniRows').innerHTML = list.map(function (s) {
-      return '<div class="ini-row" id="iniRow-' + esc(s.id) + '"><label for="ini-' + esc(s.id) + '"><strong>' + esc(s.label) + '</strong><a href="#" data-goto="' + esc(s.id) + '">Read this section</a></label>' +
-        '<input id="ini-' + esc(s.id) + '" data-ini="' + esc(s.id) + '" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your initials for ' + esc(s.label) + '"></div>';
-    }).join('');
-  }
-  $('iniRows').addEventListener('click', function (e) {
-    var a = e.target.closest('[data-goto]'); if (!a) return;
-    e.preventDefault();
-    var spot = document.getElementById('initials-spot-' + a.dataset.goto); if (!spot) return;
-    var doc = $('doc'), h = spot.previousElementSibling;
-    while (h && !/^H[1-3]$/.test(h.tagName)) h = h.previousElementSibling;
-    doc.scrollTop = (h || spot).offsetTop - doc.offsetTop - 8;
-    doc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    spot.classList.add('spot-flash'); setTimeout(function () { spot.classList.remove('spot-flash'); }, 1800);
-  });
-  $('iniRows').addEventListener('input', function (e) {
-    var id = e.target.dataset.ini; if (!id) return;
-    var v = cleanIni(e.target.value), row = $('iniRow-' + id), spot = document.getElementById('initials-spot-' + id);
-    row.className = 'ini-row' + (/^[A-Za-z\u00C0-\u024F]{1,5}$/.test(v) ? ' done' : '');
-    var mark = spot && spot.querySelector('span');
-    if (mark) { if (!mark.dataset.orig) mark.dataset.orig = mark.textContent; mark.textContent = v || mark.dataset.orig; mark.style.fontFamily = v ? "'Caveat', cursive" : ''; mark.style.fontSize = v ? '22px' : ''; }
-  });
-  function decision() { var c = document.querySelector('input[name="decision"]:checked'); return c ? c.value : ''; }
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="decision"]'), function (el) {
-    el.addEventListener('change', function () { $('changesWrap').hidden = decision() !== 'with_changes'; if (decision() === 'with_changes') $('changes').focus(); });
-  });
-
-  function showSigned(s) {
-    $('signForm').hidden = true; $('signedBox').hidden = false;
-    $('signedName').textContent = s.name; $('signedWhen').textContent = s.when;
-    var dec = (info && info.previewDecision) || s.previewDecision;
-    if (dec) { $('signedDecision').hidden = false; $('signedDecision').textContent = dec === 'with_changes' ? 'Preview approved, with your changes included in the full build.' : 'Preview approved as it is.'; }
-    $('scrollHint').hidden = true; setStep(2);
+    return `<div class="testimonial-card">
+      <div class="testimonial-stars">${starsSvg(review.rating)}</div>
+      <p class="testimonial-quote">"${escapeHtml(review.quote)}"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar ${avatarClass}">${escapeHtml(initials)}</div>
+        <div>
+          <p class="author-name">${escapeHtml(review.name || 'Anonymous')}</p>
+          ${location ? `<p class="author-biz">${location}</p>` : ''}
+        </div>
+      </div>
+    </div>`;
   }
 
-  $('signForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = $('sigName').value.trim(), btn = $('signBtn');
-    var withPreview = !!(info && info.previewUrl), dec = decision(), changes = $('changes').value.trim();
-    if (withPreview && !dec) { $('signMsg').textContent = 'Choose how you approve your preview.'; return; }
-    if (withPreview && dec === 'with_changes' && changes.length < 3) { $('signMsg').textContent = 'List the changes you would like included.'; $('changes').focus(); return; }
-    if (info && info.taxQuestion && !info.taxQuestion.locked && !info.taxQuestion.state) { $('signMsg').textContent = 'Choose the state where you live first.'; $('taxState').focus(); return; }
-    if (!$('esign').checked) { $('signMsg').textContent = 'Check the box to agree to sign electronically.'; return; }
-    var initials = {}, missing = null;
-    spots.forEach(function (s) { var v = cleanIni($('ini-' + s.id).value); if (!/^[A-Za-z\u00C0-\u024F]{1,5}$/.test(v) && !missing) missing = s; initials[s.id] = v; });
-    if (missing) { $('signMsg').textContent = 'Type your initials for ' + missing.label + '.'; $('ini-' + missing.id).focus(); return; }
-    if (!$('agree').checked) { $('signMsg').textContent = 'Check the box to confirm you agree.'; return; }
-    if (name.length < 2) { $('signMsg').textContent = 'Type your full name to sign.'; $('sigName').focus(); return; }
-    btn.disabled = true; btn.textContent = 'Signing...'; $('signMsg').textContent = '';
-    var body = { t: t, name: name, agree: true, esignConsent: true, initials: initials };
-    if (withPreview) { body.previewDecision = dec; body.previewChanges = dec === 'with_changes' ? changes : ''; info.previewDecision = dec; }
-    post(ROUTES.sign, body).then(function (x) {
-      btn.disabled = false; btn.textContent = 'Sign agreement';
-      if (!x.j || !x.j.ok) { if (info) info.previewDecision = ''; $('signMsg').textContent = (x.j && x.j.message) || 'Something went wrong. Please try again.'; return; }
-      if (x.j.agreementHtml) $('doc').innerHTML = x.j.agreementHtml;
-      if (info && info.taxQuestion) { info.taxQuestion.locked = true; $('taxq').hidden = true; }
-      showSigned(x.j.signed);
-      startPayment();
-      setTimeout(function () { $('payCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
-    }).catch(function () { btn.disabled = false; btn.textContent = 'Sign agreement'; $('signMsg').textContent = 'Can\'t connect. Check your connection and try again.'; });
-  });
+  async function loadReviews() {
+    try {
+      const res = await fetch(API + '/reviews');
+      const data = await res.json();
+      if (!data.ok || !Array.isArray(data.reviews)) return;
 
-  function startPayment() {
-    $('payCard').hidden = false;
-    post(ROUTES.intent, { t: t }).then(function (y) {
-      if (!y.j || !y.j.clientSecret) { payState('Something went wrong', esc((y.j && y.j.message) || 'We couldn\'t load the payment form. Please try again in a moment.')); return; }
-      clientSecret = y.j.clientSecret;
-      elements = stripe.elements({ clientSecret: clientSecret, appearance: { theme: 'stripe', variables: { colorPrimary: '#3d7a80', borderRadius: '10px' } } });
-      var express = elements.create('expressCheckout', { buttonType: { applePay: 'buy', googlePay: 'buy' }, layout: { maxColumns: 2, maxRows: 1 } });
-      express.mount('#express-checkout-element');
-      express.on('confirm', pay);
-      elements.create('payment', { layout: { type: 'accordion', defaultCollapsed: false } }).mount('#payment-element');
-      $('payLoading').style.display = 'none';
-      $('payBtn').textContent = 'Pay ' + info.total;
-      $('payBtn').style.display = 'block';
-    }).catch(function () { payState('Can\'t connect', 'Check your connection and refresh the page.'); });
-  }
+      const grid = document.getElementById('testimonialsGrid');
+      if (!grid) return;
 
-  function pay() {
-    var btn = $('payBtn'); btn.disabled = true; btn.textContent = 'Processing...'; $('msg').textContent = '';
-    elements.submit().then(function (s) {
-      if (s.error) { btn.disabled = false; btn.textContent = 'Pay ' + info.total; $('msg').textContent = s.error.message; return; }
-      stripe.confirmPayment({ elements: elements, clientSecret: clientSecret,
-        confirmParams: { return_url: location.origin + location.pathname + '?payment=complete', payment_method_data: { billing_details: { name: info.fullName || undefined, email: info.email || undefined } } },
-        redirect: 'if_required' }).then(function (r) {
-        btn.disabled = false; btn.textContent = 'Pay ' + info.total;
-        if (r.error) $('msg').textContent = r.error.message;
-        else if (r.paymentIntent && r.paymentIntent.status === 'succeeded') complete(r.paymentIntent.id);
+      // Reviews arrive newest first. Each one is added to the top, so go
+      // through them oldest-first to end up with the newest at the very top.
+      data.reviews.slice().reverse().forEach((review, idx) => {
+        grid.insertAdjacentHTML('afterbegin', buildReviewCard(review, idx));
       });
+    } catch (err) {
+      console.error('Could not load reviews:', err);
+    }
+  }
+
+  function setupReviewForm() {
+    const form = document.getElementById('reviewForm');
+    if (!form) return;
+    const statusMsg = document.getElementById('reviewStatusMsg');
+    const submitBtn = document.getElementById('reviewSubmitBtn');
+
+    form.addEventListener('submit', async function(evt) {
+      evt.preventDefault();
+
+      const name = document.getElementById('reviewName').value.trim();
+      const business = document.getElementById('reviewBusiness').value.trim();
+      const quote = document.getElementById('reviewQuote').value.trim();
+      const ratingInput = form.querySelector('input[name="rating"]:checked');
+
+      statusMsg.className = 'review-status-msg';
+
+      if (!ratingInput) {
+        statusMsg.textContent = 'Please select a star rating.';
+        statusMsg.classList.add('show', 'err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        const res = await fetch(API + '/forms/review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, business: business, rating: ratingInput.value, quote: quote })
+        });
+        const data = await res.json().catch(function() { return {}; });
+        // Only say "thank you" if it was actually saved.
+        if (!res.ok || !data.ok) throw new Error('not saved');
+
+        const ratingNum = parseInt(ratingInput.value, 10);
+        statusMsg.textContent = ratingNum >= 3
+          ? 'Thank you! Your review has been posted above.'
+          : 'Thank you for your honest feedback — it\'s been sent to us directly.';
+        statusMsg.classList.add('show', 'ok');
+        form.reset();
+
+        if (ratingNum >= 3) {
+          const grid = document.getElementById('testimonialsGrid');
+          if (grid) {
+            grid.insertAdjacentHTML('afterbegin', buildReviewCard({
+              name: name, business: business, rating: ratingNum, quote: quote
+            }, 0));
+          }
+        }
+      } catch (err) {
+        statusMsg.textContent = 'Something went wrong submitting your review. Please try again.';
+        statusMsg.classList.add('show', 'err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Review';
+      }
     });
   }
-  $('payBtn').addEventListener('click', pay);
-})();
+
+  // Family Tree banner and section follow the live price and dates from the Worker.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    fetch(API + '/special/status?product=family_tree').then(function (r) { return r.json(); }).then(function (s) {
+      if (!s || !s.ok) return;
+      var hol = !!s.holiday, price = s.price || 499, was = s.regularPrice || 799, dep = s.deposit || 125;
+      if (!hol) {
+        $('ftBanner').hidden = true;
+        $('ftPrice').textContent = was; $('ftWas').hidden = true;
+        $('ftDeadline').textContent = 'Reserve with a $' + dep + ' deposit. The deposit is non-refundable and is applied to your total.';
+      } else {
+        $('ftBanner').hidden = false;
+        $('ftBannerPrice').textContent = price; $('ftBannerWas').textContent = was; $('ftBannerDep').textContent = dep;
+        if (s.holidayEnds) $('ftBannerEnds').textContent = s.holidayEnds;
+        $('ftPrice').textContent = price; $('ftWas').textContent = '$' + was;
+      }
+    }).catch(function () { /* keep the printed defaults */ });
+  })();
+
+  loadReviews();
+  setupReviewForm();
 </script>
 </body>
 </html>
