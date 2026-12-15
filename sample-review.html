@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Review your sample | TEC Web Studio</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-fixed-32.png">
+<style>
+  :root{--paper:#F5F1EA;--ink:#1F2E2B;--soft:#5B6B68;--teal:#2D6E68;--gold:#F0B429;--gold-deep:#D89E1F;--line:#E1E8E4;--danger:#B3402E;
+    --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:Georgia,"Times New Roman",serif;}
+  *{box-sizing:border-box;} [hidden]{display:none !important;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  header{padding:18px 24px;text-align:center;}
+  header a{text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.02em;}
+  header span{color:var(--teal);font-weight:600;font-size:11px;letter-spacing:.14em;margin-left:6px;}
+  main{max-width:640px;margin:0 auto;padding:8px 18px 60px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 18px 40px -26px rgba(31,46,43,.4);}
+  h1{font-family:var(--display);font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 10px;color:var(--ink);}
+  p{margin:0 0 14px;color:var(--soft);}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A33A2B;margin-bottom:8px;}
+  .btn{display:inline-block;border:0;border-radius:999px;font:700 15px var(--ui);padding:14px 26px;cursor:pointer;text-decoration:none;text-align:center;}
+  .btn-main{background:var(--gold);color:var(--ink);width:100%;} .btn-main:hover:not(:disabled){background:var(--gold-deep);}
+  .btn-open{background:var(--teal);color:#fff;} .btn-open:hover{background:var(--ink);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .open-box{background:#EAF4F2;border:1px solid #cfe5e1;border-radius:14px;padding:18px;margin:18px 0 22px;text-align:center;}
+  .open-box p{margin:0 0 12px;color:var(--ink);font-size:14.5px;}
+  fieldset{border:0;padding:0;margin:0 0 16px;}
+  legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0;color:var(--ink);}
+  .choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;}
+  .choice:has(input:checked){border-color:var(--teal);background:#F2F9F8;}
+  .choice input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex:none;}
+  .choice b{display:block;font-size:15px;color:var(--ink);} .choice span{font-size:13.5px;color:var(--soft);}
+  textarea{width:100%;border:1px solid #cdd8d3;border-radius:10px;padding:12px;font:15px var(--ui);color:var(--ink);resize:vertical;min-height:120px;background:#FAFBF8;}
+  textarea:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid rgba(240,180,41,.9);outline-offset:2px;}
+  .hint{font-size:13px;color:var(--soft);margin:6px 0 0;}
+  .msg{font-size:14px;font-weight:600;min-height:1.3em;margin:12px 0 0;} .msg.err{color:var(--danger);}
+  .fine{font-size:12.5px;color:var(--soft);margin-top:14px;text-align:center;}
+  .done-icon{width:54px;height:54px;border-radius:50%;background:#EAF4F2;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .done-icon svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .center{text-align:center;}
+  .changes-box{background:#FCEEC6;border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);white-space:pre-wrap;text-align:left;margin:0 0 16px;}
+</style>
+</head>
+<body>
+<header><a href="https://www.tecwebstudio.com">TEC<span>WEB STUDIO</span></a></header>
+<main>
+  <div class="card" id="loading"><p class="center" style="margin:0;">Loading your sample...</p></div>
+
+  <div class="card" id="bad" hidden>
+    <h1>We couldn't open that link</h1>
+    <p id="badText">Check the link in your email, or reply to it and we'll help.</p>
+    <p>You can also email <a href="mailto:info@tecwebstudio.com">info@tecwebstudio.com</a>.</p>
+  </div>
+
+  <div class="card" id="review" hidden>
+    <div class="eyebrow" id="prod">Your sample</div>
+    <h1>Your sample is ready</h1>
+    <p id="hello">Take a look, click around, and check it on your phone too.</p>
+    <div class="open-box">
+      <p>Open your sample in a new tab, then come back here to approve it.</p>
+      <a class="btn btn-open" id="sampleLink" href="#" target="_blank" rel="noopener noreferrer">Open my sample</a>
+    </div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>What would you like to do?</legend>
+        <label class="choice"><input type="radio" name="d" value="as_is"><div><b>Approve it as it is</b><span>It looks great. Go ahead and finish it.</span></div></label>
+        <label class="choice"><input type="radio" name="d" value="with_changes"><div><b>Approve it, with some changes</b><span>List everything you'd like changed once, and we'll include it all in your finished site.</span></div></label>
+      </fieldset>
+      <div id="changesWrap" hidden>
+        <label for="changes" style="font-weight:700;font-size:14px;display:block;margin-bottom:6px;">Your list of changes</label>
+        <textarea id="changes" maxlength="3000" placeholder="For example: change the green to a deeper blue, add my grandmother's photo, spell Johnson with an h..."></textarea>
+        <p class="hint">Put everything in one list. We'll make the changes as part of your finished site.</p>
+      </div>
+      <button type="submit" class="btn btn-main" id="go" disabled>Approve my sample</button>
+      <p class="msg" id="msg" role="alert"></p>
+      <p class="fine">After you approve, you'll get a private link to sign our service agreement and pay your balance. Nothing is charged on this page.</p>
+    </form>
+  </div>
+
+  <div class="card center" id="done" hidden>
+    <div class="done-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Thank you! Your sample is approved</h1>
+    <p id="doneText">We've emailed you a private link to sign our service agreement and pay your balance.</p>
+    <div id="changesShow" hidden><p style="text-align:left;margin-bottom:6px;"><strong>Changes you asked for:</strong></p><div class="changes-box" id="changesShowText"></div></div>
+    <a class="btn btn-main" id="payBtn" href="#" hidden>Continue to agreement and payment</a>
+    <p class="fine">Don't see the email? Check your spam folder, or reply to the sample email and we'll resend it.</p>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://api.tecwebstudio.com";
+  var $ = function (id) { return document.getElementById(id); };
+  var t = new URLSearchParams(location.search).get("t") || "";
+  function show(id) { ["loading", "bad", "review", "done"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+  function bad(msg) { if (msg) $("badText").textContent = msg; show("bad"); }
+  function finish(j, changes) {
+    show("done");
+    if (changes) { $("changesShow").hidden = false; $("changesShowText").textContent = changes; }
+    if (j && j.payLink && /^https:\/\/www\.tecwebstudio\.com\/special-pay\.html\?t=[a-f0-9]+$/.test(j.payLink)) { $("payBtn").href = j.payLink; $("payBtn").hidden = false; }
+    else $("doneText").textContent = "We'll email you a private link to sign our service agreement and pay your balance shortly.";
+  }
+  function api(method, path, body) {
+    return fetch(API + path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.ok === false) { var e = new Error(j.message || ""); e.code = j.error; throw e; } return j; }); });
+  }
+  if (!/^[a-f0-9]{48}$/.test(t)) { bad(); return; }
+  api("GET", "/special/sample?t=" + encodeURIComponent(t)).then(function (j) {
+    $("prod").textContent = j.productName || "Your sample";
+    if (j.fullName) $("hello").textContent = "Hi " + j.fullName.split(" ")[0] + "! Take a look, click around, and check it on your phone too.";
+    if (j.paid) { bad("This order is already paid. Thank you! If you need anything, just reply to your email."); return; }
+    if (j.decision) { finish(j, j.decision === "with_changes" ? j.changes : ""); return; }
+    var u = String(j.sampleUrl || ""); if (/^https?:\/\//i.test(u)) $("sampleLink").href = u; else { bad("Your sample link isn't available yet. Reply to your email and we'll sort it out."); return; }
+    show("review");
+  }).catch(function (e) { bad(e && e.message ? e.message : "We couldn't load your sample. Please try again in a moment."); });
+
+  function current() { var c = document.querySelector("input[name=d]:checked"); return c ? c.value : ""; }
+  function update() {
+    var d = current(); $("changesWrap").hidden = d !== "with_changes";
+    $("go").disabled = !d || (d === "with_changes" && $("changes").value.trim().length < 3);
+  }
+  $("form").addEventListener("change", update); $("form").addEventListener("input", update);
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault(); var d = current(); if (!d) return;
+    var btn = $("go"), changes = d === "with_changes" ? $("changes").value.trim() : "";
+    btn.disabled = true; btn.textContent = "Sending..."; $("msg").textContent = ""; $("msg").className = "msg";
+    api("POST", "/special/sample-decide", { t: t, decision: d, changes: changes }).then(function (j) { finish(j, changes); })
+      .catch(function (err) { btn.textContent = "Approve my sample"; update(); $("msg").className = "msg err"; $("msg").textContent = err.message || "Something went wrong. Please try again, or email info@tecwebstudio.com."; });
+  });
+})();
+</script>
+</body>
+</html>
