@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Tree Website TEC Web Studio</title>
-<meta name="description" content="A custom, interactive family tree website your whole family can grow together: photos, stories, favorite songs, recipes and more. A holiday special from TEC Web Studio.">
+<title>Interactive Family Tree Website | Private Family Keepsake | TEC Web Studio</title>
+<meta name="description" content="A custom interactive family tree with stories, recipes, and songs, private and password-protected for family only, or shared your way. Holiday special $499 through Dec 31; siblings can split it.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-fixed-32.png">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -138,6 +138,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .price-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; }
 .price { font-family: var(--serif); font-size: 46px; color: var(--evergreen); line-height: 1; }
 .was { color: var(--muted); font-size: .6em; font-weight: 400; text-decoration: line-through; text-decoration-thickness: 2px; margin-right: 6px; opacity: .8; }
+.pay-box { background: var(--sage-lt); border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; font-size: 15px; }
+.pay-box p { margin: 6px 0; }
+.note-box { border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+.radios { display: grid; gap: 8px; margin-bottom: 8px; }
+.radios label { display: flex; gap: 8px; align-items: center; }
+details.more { margin: 18px 0 4px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 14px; }
+details.more > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 .price small { font-size: 14px; color: var(--muted); font-family: var(--sans); display: block; margin-top: 6px; }
 .group-lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin: 22px 0 10px; }
 .host-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -257,6 +264,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
     <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div><h4>Videos &amp; photo book</h4><p>Optional sections for family videos and a photo book of reunions, holidays and everyday moments.</p></div>
     <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22M17.5 15H9"/></svg></div><h4>Honor those at rest</h4><p>Gently mark loved ones who have passed, and keep their stories, photos and favorites close.</p></div>
     <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21c-1.5 0-1.8-1.5-1-2.5s.5-2.5-1.5-2.5H8"/></svg></div><h4>Your colors, your way</h4><p>You approve the colors and layout, and choose whether the bloodline stands out from those who married in.</p></div>
+    <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h4>Private, if you want it</h4><p>Make your tree password-protected for family only, or share it more widely. You decide who sees it, and you can change your mind later.</p></div>
     <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h4>Made for every screen</h4><p>Works beautifully on phones, tablets and computers, so the whole family can explore it anywhere.</p></div>
   </div>
 </section>
@@ -268,10 +276,10 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
     <h2 class="sec-title">From request to family reunion</h2>
   </div>
   <div class="steps">
-    <div class="step"><strong>Send a request</strong>Tell us about your family and what you'd like. Nothing is charged yet.</div>
-    <div class="step"><strong>See your shell</strong>We build a sample layout so you can see your tree take shape and approve the colors.</div>
-    <div class="step"><strong>Share your first 20–25</strong>Send the names and details, starting with your matriarch and patriarch, then their children, spouses, and grandchildren.</div>
-    <div class="step"><strong>Approve, pay, celebrate</strong>Once you love it, we send a private payment link, finish the build, and hand you the dashboard.</div>
+    <div class="step"><strong>Send a request</strong>Tell us about your family and who this gift is for. Requesting is free.</div>
+    <div class="step"><strong>Reserve your build</strong>A $125 deposit by December 31 locks in the $499 holiday price and your build slot. The deposit is non-refundable and applied to your total.</div>
+    <div class="step"><strong>Share your first 20–25</strong>Send the names and details, starting with your matriarch and patriarch, then their children, spouses, and grandchildren. We'll build your shell so you can approve the colors and layout.</div>
+    <div class="step"><strong>Approve, pay the balance, celebrate</strong>Once you love your finished tree, you pay the $374 balance and we hand you the dashboard. Your build can finish after the new year, and your holiday price still holds.</div>
   </div>
 </section>
 
@@ -280,29 +288,53 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   <div class="center">
     <p class="sec-eyebrow" id="reqEyebrow">Holiday special</p>
     <h2 class="sec-title">Request your family's tree</h2>
-    <p class="sec-sub">Your price is locked in when you request, even if your tree is finished after the holidays.</p>
+    <p class="sec-sub">Reserve with a $125 deposit by December 31 to lock in the $499 holiday price, even if your tree is finished after the new year. From January 1, family tree builds return to $799.</p>
   </div>
   <div class="form-card">
     <div class="state-box" id="closedBox" role="status">
       <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(0 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/><path transform="rotate(60 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/><path transform="rotate(120 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/><path transform="rotate(180 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/><path transform="rotate(240 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/><path transform="rotate(300 12 12)" d="M12 12V2.5M9.7 4.8L12 7.1l2.3-2.3"/></svg></div>
-      <h3>Requests open in November</h3>
-      <p id="closedText">Family Tree Build requests open November 15 and close December 31 each year.</p>
+      <h3>Requests are closed right now</h3>
+      <p id="closedText">Family Tree Build requests are closed right now. Explore the sample tree above in the meantime!</p>
       <p>Have a family project in mind sooner? <a href="contact.html">Tell us about it</a>.</p>
     </div>
     <div class="state-box" id="doneBox" role="status" tabindex="-1">
       <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-7-2.5-7-5.5 0-2 1.3-3.4 3-3.8C8.4 3.9 10 2 12 2s3.6 1.9 4 3.7c1.7.4 3 1.8 3 3.8 0 3-2.5 5.5-7 5.5z"/></svg></div>
       <h3>Request received!</h3>
-      <p>Thank you! We'll be in touch soon to start your family's shell. Nothing is charged until you approve it.</p>
-      <p>Start gathering names, dates and photos for your first 20–25 family members.</p>
+      <p>Thank you! We'll be in touch soon with your private deposit link. Your $499 holiday price and build slot are locked once your $125 deposit is received by December 31.</p>
+      <p>In the meantime, start gathering names, dates and photos for your first 20–25 family members.</p>
     </div>
 
     <form id="treeForm" novalidate>
       <div class="honey" aria-hidden="true"><label for="website2">Leave this empty</label><input type="text" id="website2" tabindex="-1" autocomplete="off"></div>
       <div class="price-row">
         <div><div class="price"><s class="was">$799</s> $499</div><small>One-time · your family site, family dashboard, and first 20–25 people</small></div>
-        <div style="max-width:380px;font-size:14px;color:var(--muted);">Includes two websites: your interactive family tree that family and the public see, and a family dashboard at a separate link where a few family members add photos, update stories, and add, remove, or edit family members whenever they need to.</div>
+        <div style="max-width:380px;font-size:14px;color:var(--muted);">Includes two websites: your interactive family tree, private and password-protected for family only, or shared with a public link if you choose, and a family dashboard at a separate link where a few family members add photos, update stories, and add, remove, or edit family members whenever they need to.</div>
       </div>
 
+      <div class="pay-box">
+        <p><strong>Split it with family:</strong> about $125 each for four siblings, about $100 each for five.</p>
+        <p><strong>How payment works:</strong> $125 deposit by December 31 to reserve (non-refundable, applied to your total) + $374 balance when you approve your finished tree.</p>
+      </div>
+      <p class="note-box"><strong>Holiday pricing through December 31.</strong> The $125 deposit is non-refundable, because it reserves your build slot and locks the holiday price. It is applied in full to your total, leaving a $374 balance due when you approve your finished tree. Planning a reunion or a milestone birthday in the new year? You can still request your tree; January requests are $799.</p>
+
+      <p class="group-lab">About you and your family</p>
+      <div class="fields">
+        <div class="f"><label for="fName">Your name <span class="req">*</span></label><input id="fName" type="text" maxlength="120" autocomplete="name"></div>
+        <div class="f"><label for="fEmail">Your email <span class="req">*</span></label><input id="fEmail" type="email" maxlength="200" autocomplete="email"></div>
+        <div class="f"><label for="fPhone">Phone (optional, but texting is often easiest)</label><input id="fPhone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="f"><label for="fFamily">Family name <span class="req">*</span></label><input id="fFamily" type="text" maxlength="120" placeholder="e.g. The Brown Family"></div>
+        <div class="f full"><label for="fGift">Who is this gift for? (optional)</label><input id="fGift" type="text" maxlength="160" placeholder="e.g. Mom's 70th, our family reunion, just because"></div>
+      </div>
+
+      <p class="group-lab" id="visLab">Who should see your tree?</p>
+      <div class="radios" role="radiogroup" aria-labelledby="visLab">
+        <label><input type="radio" name="vis" value="Private: family only (password)"> Private, family only (password)</label>
+        <label><input type="radio" name="vis" value="Public link anyone can open"> Public link anyone can open</label>
+        <label><input type="radio" name="vis" value="Not sure yet" checked> Not sure yet</label>
+      </div>
+
+      <details class="more">
+        <summary>Optional details, or tell us later</summary>
       <p class="group-lab" id="hostLab">Where your tree lives</p>
       <div class="host-grid" role="group" aria-labelledby="hostLab">
         <button type="button" class="host-card" data-host="subdomain" aria-pressed="true"><h4>Hosted by us</h4><div class="hp">Included</div><p>We host your tree free for a full year at an address on our site. After the year, we'll check in about renewing.</p><code>brownfamily.tecwebstudio.com</code></button>
@@ -313,9 +345,8 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
         <div class="addr"><input id="fAddr" type="text" maxlength="60" placeholder="brownfamily" autocomplete="off"><span id="addrSuffix">.tecwebstudio.com</span></div>
       </div>
 
-      <p class="group-lab">Your family</p>
+      <p class="group-lab">Your tree</p>
       <div class="fields">
-        <div class="f"><label for="fFamily">Family name <span class="req">*</span></label><input id="fFamily" type="text" maxlength="120" placeholder="e.g. The Brown Family"></div>
         <div class="f"><label for="fBlood">Make the bloodline stand out?</label><select id="fBlood"><option>Yes</option><option>No</option><option>Not sure yet</option></select></div>
         <div class="f"><label for="fMat">Matriarch (optional)</label><input id="fMat" type="text" maxlength="120" placeholder="e.g. Grandma Lou"></div>
         <div class="f"><label for="fPat">Patriarch (optional)</label><input id="fPat" type="text" maxlength="120" placeholder="e.g. Grandpa Earl"></div>
@@ -332,19 +363,19 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
         <label><input type="checkbox" value="Adopted family marked"> Adopted family marked</label>
       </div>
 
-      <p class="group-lab">Your details</p>
+      <p class="group-lab">A few more details</p>
       <div class="fields">
-        <div class="f"><label for="fName">Your name <span class="req">*</span></label><input id="fName" type="text" maxlength="120" autocomplete="name"></div>
-        <div class="f"><label for="fEmail">Your email <span class="req">*</span></label><input id="fEmail" type="email" maxlength="200" autocomplete="email"></div>
-        <div class="f"><label for="fPhone">Phone (optional)</label><input id="fPhone" type="tel" maxlength="40" autocomplete="tel"></div>
         <div class="f"><label for="fNeeded">Any date you're aiming for? (optional)</label><input id="fNeeded" type="text" maxlength="60" placeholder="e.g. our family reunion in June"></div>
         <div class="f full"><label for="fNotes">Tell us about your family (optional)</label><textarea id="fNotes" maxlength="2000" placeholder="Who's the family historian? Any stories, traditions or branches you especially want to include?"></textarea></div>
       </div>
 
-      <div class="total-row"><span>Total, once approved</span><strong id="total">$499</strong></div>
-      <p class="fine">Nothing is charged today. You'll pay through a private link after you approve your tree's shell.</p>
+      </details>
+
+      <div class="total-row"><span>Total</span><strong id="total">$499</strong></div>
+      <p class="fine" id="payBreak"><strong>$125 deposit to reserve by December 31 + $374 balance on approval.</strong> Requesting is free. We'll send you a private payment link for the $125 deposit; your holiday price and build slot are locked once the deposit is received. The deposit is non-refundable and applied to your total.</p>
       <div class="missing" id="missing"></div>
-      <button type="submit" class="send" id="sendBtn">Send my request</button>
+      <button type="submit" class="send" id="sendBtn">Start My Request</button>
+      <p class="fine" style="text-align:center;margin-top:10px;">Free to request. We'll send your $125 deposit link to lock the $499 holiday price.</p>
       <div class="form-msg" id="formMsg" role="alert"></div>
     </form>
   </div>
@@ -545,7 +576,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   function update() {
     var own = host === 'own';
     $('addrSuffix').hidden = own; $('fAddr').placeholder = own ? 'thebrownfamily.com' : 'brownfamily';
-    $('total').textContent = '$' + (PRICE + (own ? ADDON : 0));
+    var tot = PRICE + (own ? ADDON : 0); $('total').textContent = '$' + tot; $('payBreak').firstChild.textContent = '$125 deposit to reserve by December 31 + $' + (tot - 125) + ' balance on approval.';
     var m = missing();
     $('missing').style.display = m.length ? 'block' : 'none';
     $('missing').innerHTML = m.length ? '<strong>Before you send:</strong><ul>' + m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
@@ -569,17 +600,19 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
     if (missing().length) { update(); return; }
     if ($('website2').value) { done(); return; }
     var btn = $('sendBtn'); btn.disabled = true; btn.textContent = 'Sending...'; $('formMsg').textContent = '';
+    var vis = (document.querySelector('input[name=vis]:checked') || {}).value || 'Not sure yet', notes = $('fNotes').value.trim();
     var feats = Array.prototype.map.call(document.querySelectorAll('.checks input:checked'), function (c) { return c.value; });
     fetch(API + '/special/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
       product: 'family_tree', fullName: $('fName').value.trim(), email: $('fEmail').value.trim(), phone: $('fPhone').value.trim(),
       hosting: host, wishedAddress: $('fAddr').value.trim(), familyName: $('fFamily').value.trim(), matriarch: $('fMat').value.trim(),
       patriarch: $('fPat').value.trim(), colors: $('fColors').value.trim(), bloodline: $('fBlood').value, features: feats,
-      neededBy: $('fNeeded').value.trim(), notes: $('fNotes').value.trim()
+      neededBy: $('fNeeded').value.trim(), giftFor: $('fGift').value.trim(), visibility: vis,
+      notes: ('Gift for: ' + ($('fGift').value.trim() || 'n/a') + ' | Who should see it: ' + vis + (notes ? ' | ' + notes : ''))
     }) }).then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
       if (!x.r.ok || !x.j.ok) throw new Error(x.j && x.j.message || '');
       done();
     }).catch(function (err) {
-      btn.disabled = false; btn.textContent = 'Send my request';
+      btn.disabled = false; btn.textContent = 'Start My Request';
       $('formMsg').textContent = err.message || 'Something went wrong sending your request. Please try again, or email info@tecwebstudio.com.';
     });
   });
