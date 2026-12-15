@@ -510,7 +510,7 @@
   <div id="adminTabSpecials" hidden>
     <h2>Special Orders</h2>
     <div class="admin-card">
-      <p class="sub" style="margin-bottom:12px;">Requests for seasonal specials like the Mother's Day Memory Page. Build their sample first. Once they approve it, click <strong>Send payment link</strong>: they get a private link where they sign the service agreement, then pay the price locked in when they requested.</p>
+      <p class="sub" style="margin-bottom:12px;">Requests for seasonal specials like the Family Tree Build. Family Tree requests start with a deposit: it shows <strong>Awaiting deposit</strong> until they pay, then <strong>Needs a sample</strong>. Build their sample, paste its link, and click <strong>Send sample</strong>. They look it over and approve it (as is, or with one list of changes), and their private agreement and payment link goes out automatically for the balance. <strong>Send payment link</strong> stays as a manual backup.</p>
       <p class="draft-warn" id="spSignNote" hidden></p>
       <div class="studio-sign"><label for="spSigner">Your signature for TEC Web Studio LLC (Managing Member)</label><input id="spSigner" class="studio-signer" type="text" maxlength="120" autocomplete="name" placeholder="Type your full name"><span>You sign each agreement for TEC Web Studio when you send it. Your typed name, your admin login, the time and your IP address are saved with it, and your signature shows in the agreement the client signs.</span></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
@@ -1853,8 +1853,14 @@
 
   /* ---- Special orders (Mother's Day, Family Tree) ---- */
   var spLoadedOnce = false, spData = [];
-  var SP_STATUS = { requested: ["review", "Needs a sample"], link_sent: ["draft", "Payment link sent"], paid: ["live", "Paid"] };
-  function spStatus(x) { var st = SP_STATUS[x.status] || ["", x.status]; return x.status === "link_sent" && x.signedAt ? ["review", "Signed, not paid"] : st; }
+  var SP_STATUS = { requested: ["review", "Needs a sample"], sample_sent: ["draft", "Sample sent"], link_sent: ["draft", "Payment link sent"], paid: ["live", "Paid"] };
+  function spWaitingDeposit(x) { return x.depositCents && !x.depositPaidAt && x.status !== "paid"; }
+  function spStatus(x) {
+    if (spWaitingDeposit(x)) return ["off", "Awaiting deposit"];
+    if (x.status === "link_sent" && x.signedAt) return ["review", "Signed, not paid"];
+    if (x.status === "link_sent" && x.sampleDecision) return ["draft", "Approved: payment link sent"];
+    return SP_STATUS[x.status] || ["", x.status];
+  }
   function loadSpecials() {
     say("#spMsg", "Loading…", true);
     api("GET", "/admin/special").then(function (j) {
@@ -1868,23 +1874,41 @@
   }
   function spWhere(x) { return x.hosting === "own" ? "Own web address, 3 years" + (x.wishedAddress ? ": " + x.wishedAddress : "") : "Hosted 1 year" + (x.wishedAddress ? " at " + x.wishedAddress + ".tecwebstudio.com" : ""); }
   function renderSpecials() {
-    var waiting = spData.filter(function (x) { return x.status === "requested"; }).length;
-    $("#spCount").textContent = spData.length + " request" + (spData.length === 1 ? "" : "s") + (waiting ? " · " + waiting + " need a sample" : "");
+    var waiting = spData.filter(function (x) { return x.status === "requested" && !spWaitingDeposit(x); }).length;
+    var dep = spData.filter(spWaitingDeposit).length;
+    $("#spCount").textContent = spData.length + " request" + (spData.length === 1 ? "" : "s") + (waiting ? " · " + waiting + " need a sample" : "") + (dep ? " · " + dep + " awaiting deposit" : "");
     $("#spRows").innerHTML = spData.length ? spData.map(function (x, i) {
       var st = spStatus(x);
-      var send = x.status === "paid" || !spCanSign ? "" : '<button type="button" class="' + (x.status === "requested" ? "btn-primary" : "btn-ghost") + ' btn-sm" data-sp-send="' + i + '">' + (x.status === "requested" ? "Send payment link" : "Resend link") + "</button>";
+      var canSample = spCanSign && x.status !== "paid" && !x.sampleDecision && (x.status === "requested" || x.status === "sample_sent") && !spWaitingDeposit(x);
+      var sample = canSample ? '<div class="prj-approve"><input type="url" placeholder="https:// sample link" aria-label="Sample link for ' + esc(x.fullName) + '" data-sp-url="' + i + '" value="' + esc(x.sampleUrl || "") + '">' +
+        '<button type="button" class="' + (x.status === "sample_sent" ? "btn-ghost" : "btn-primary") + ' btn-sm" data-sp-sample="' + i + '">' + (x.status === "sample_sent" ? "Resend sample" : "Send sample") + "</button></div>" : "";
+      var send = x.status === "paid" || !spCanSign || spWaitingDeposit(x) ? "" : '<button type="button" class="btn-ghost btn-sm" data-sp-send="' + i + '">' + (x.status === "link_sent" ? "Resend link" : "Send payment link") + "</button>";
+      var depNote = x.depositCents ? '<br><span style="color:var(--ink-soft);font-size:12px;">' + (x.depositPaidAt ? "Deposit " + esc(String(x.depositCents / 100).replace(/^/, "$")) + " paid " + esc(fmtDate(x.depositPaidAt)) : "Deposit $" + esc(String(x.depositCents / 100)) + " not paid yet") + "</span>" : "";
+      var sampleNote = x.sampleDecision ? '<br><span style="color:var(--ink-soft);font-size:12px;">Sample ' + (x.sampleChanges ? "approved <strong>with changes</strong>" : "approved as is") + "</span>" : (x.sampleSentAt ? '<br><span style="color:var(--ink-soft);font-size:12px;">Sample sent ' + esc(fmtDate(x.sampleSentAt)) + "</span>" : "");
       return '<tr class="' + (x.status === "requested" ? "needs" : "") + '"><td><strong>' + esc(x.fullName) + "</strong><br>" + esc(x.email) + "</td><td>" + esc(x.productName) +
         '<br><span style="color:var(--ink-soft);font-size:12px;">' + esc(spWhere(x)) + "</span></td><td>" + esc(fmtDate(x.createdAt)) + "</td><td>" + esc(x.price) +
-        '</td><td><span class="pill ' + st[0] + '">' + esc(st[1]) + "</span>" + (x.signedAt ? '<br><span style="color:var(--ink-soft);font-size:12px;">Signed by ' + esc(x.signedName) + "</span>" : "") + (x.paidAt ? '<br><span style="color:var(--ink-soft);font-size:12px;">' + esc(fmtDate(x.paidAt)) + "</span>" : "") +
-        '</td><td><div class="row-actions"><button type="button" class="btn-ghost btn-sm" data-sp-view="' + i + '">View</button>' + send +
+        '</td><td><span class="pill ' + st[0] + '">' + esc(st[1]) + "</span>" + depNote + sampleNote + (x.signedAt ? '<br><span style="color:var(--ink-soft);font-size:12px;">Signed by ' + esc(x.signedName) + "</span>" : "") + (x.paidAt ? '<br><span style="color:var(--ink-soft);font-size:12px;">' + esc(fmtDate(x.paidAt)) + "</span>" : "") +
+        '</td><td>' + sample + '<div class="row-actions"><button type="button" class="btn-ghost btn-sm" data-sp-view="' + i + '">View</button>' + send +
         '<button type="button" class="btn-danger btn-sm" data-sp-del="' + i + '">Delete</button></div></td></tr>';
     }).join("") : '<tr><td colspan="6">No special requests yet. They appear here during each special\'s dates.</td></tr>';
   }
   $("#spRefresh").addEventListener("click", loadSpecials);
   $("#spRows").addEventListener("click", function (e) {
-    var v = e.target.closest("[data-sp-view]"), sd = e.target.closest("[data-sp-send]"), d = e.target.closest("[data-sp-del]");
+    var v = e.target.closest("[data-sp-view]"), sd = e.target.closest("[data-sp-send]"), d = e.target.closest("[data-sp-del]"), sm = e.target.closest("[data-sp-sample]");
+    if (sm) {
+      var s1 = spData[+sm.dataset.spSample], inp = $('[data-sp-url="' + sm.dataset.spSample + '"]'), url = inp ? inp.value.trim() : "";
+      if (!/^https?:\/\/\S+\.\S+/.test(url)) { say("#spMsg", "Paste the full sample link first, starting with https://", false); if (inp) inp.focus(); return; }
+      var again1 = s1.status === "sample_sent", sig1 = s1.studioSignedBy || studioSigner("#spSigner", "#spMsg");
+      if (!sig1) return;
+      if (!confirm((again1 ? "Resend" : "Send") + " the sample to " + s1.email + "?\n\nSample: " + url + "\n\nThey will look it over and approve it. When they do, their agreement and payment link goes out automatically." +
+        (s1.studioSignedBy ? "\n\nAlready signed for TEC Web Studio by " + sig1 + "." : "\n\nBy sending, you sign their agreement for TEC Web Studio LLC as Managing Member: " + sig1))) return;
+      sm.disabled = true;
+      api("POST", "/admin/special/send-sample", { id: s1.id, sampleUrl: url, studioSigner: sig1, studioSign: true }).then(function () { say("#spMsg", "Sample sent to " + s1.email + ".", true); loadSpecials(); })
+        .catch(function (err) { say("#spMsg", friendlyError(err), false); sm.disabled = false; });
+      return;
+    }
     if (v) {
-      var x = spData[+v.dataset.spView], pairs = [["Name", x.fullName], ["Email", x.email], ["Phone", x.phone], ["Requested", fmtDateTime(x.createdAt)], ["Where it lives", spWhere(x)], ["Total", x.price], ["Signed for TEC Web Studio", x.studioSignedBy ? x.studioSignedBy + " (Managing Member), " + fmtDateTime(x.studioSignedAt) : "Not yet"], ["Agreement", x.signedAt ? "Signed by " + x.signedName + ", " + fmtDateTime(x.signedAt) : "Not signed yet"]];
+      var x = spData[+v.dataset.spView], pairs = [["Name", x.fullName], ["Email", x.email], ["Phone", x.phone], ["Requested", fmtDateTime(x.createdAt)], ["Where it lives", spWhere(x)], ["Total", x.price], ["Deposit", x.depositCents ? (x.depositPaidAt ? "$" + (x.depositCents / 100) + " paid " + fmtDateTime(x.depositPaidAt) : "$" + (x.depositCents / 100) + " not paid yet") : ""], ["Sample link", x.sampleUrl], ["Sample decision", x.sampleDecision], ["Changes they asked for", x.sampleChanges], ["Their payment link", x.payLink], ["Signed for TEC Web Studio", x.studioSignedBy ? x.studioSignedBy + " (Managing Member), " + fmtDateTime(x.studioSignedAt) : "Not yet"], ["Agreement", x.signedAt ? "Signed by " + x.signedName + ", " + fmtDateTime(x.signedAt) : "Not signed yet"]];
       Object.keys(x.details || {}).forEach(function (k) { pairs.push([(x.detailLabels && x.detailLabels[k]) || k, x.details[k]]); });
       openInfo(x.productName + " — " + x.fullName, pairs, x.email, "Your " + x.productName);
       return;
@@ -1899,7 +1923,11 @@
         .catch(function (err) { say("#spMsg", friendlyError(err), false); sd.disabled = false; });
       return;
     }
-    if (d) { var z = spData[+d.dataset.spDel]; deleteEntry("special", z.id, "Delete the " + z.productName + " request from " + z.fullName + "?", d, "#spMsg", loadSpecials); }
+    if (d) {
+      var z = spData[+d.dataset.spDel];
+      if (z.depositPaidAt && !confirm(z.fullName + " has already paid a $" + (z.depositCents / 100) + " non-refundable deposit.\n\nDeleting this only removes it from the list. It does NOT refund the deposit or cancel anything in Stripe.\n\nStill delete it?")) return;
+      deleteEntry("special", z.id, "Delete the " + z.productName + " request from " + z.fullName + "?", d, "#spMsg", loadSpecials);
+    }
   });
 
   /* ---- Discounts + outreach codes ---- */
