@@ -110,7 +110,7 @@ select.state:focus { border-color: var(--teal); outline: none; }
   <p id="subtitle">Loading...</p>
   <div class="steps" aria-label="Progress">
     <div class="step current" id="step1"><span class="n">1</span><span id="step1Label">Read and sign</span></div>
-    <div class="step" id="step2"><span class="n">2</span>Pay in full</div>
+    <div class="step" id="step2"><span class="n">2</span><span id="step2Label">Pay in full</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -121,6 +121,14 @@ select.state:focus { border-color: var(--teal); outline: none; }
     <div class="preview-card">
       <p>Here is the preview we designed from what you told us. Take a look, then approve it below when you sign, as it is or with a list of changes you'd like included.</p>
       <a class="btn-link" id="previewLink" href="#" target="_blank" rel="noopener">Open my preview</a>
+    </div>
+  </div>
+
+  <div class="card" id="sampleCard" hidden>
+    <div class="card-head"><span>Your sample</span></div>
+    <div class="preview-card">
+      <p id="sampleText"></p>
+      <a class="btn-link" id="sampleLink" href="#" target="_blank" rel="noopener">Open my sample</a>
     </div>
   </div>
 
@@ -169,7 +177,7 @@ select.state:focus { border-color: var(--teal); outline: none; }
 
   <div class="card" id="payCard" hidden>
     <div class="card-head"><span>Payment</span></div>
-    <div class="total"><div class="label">Total</div><div class="amount" id="total"></div></div>
+    <div class="total"><div class="label" id="totalLabel">Total</div><div class="amount" id="total"></div></div>
     <div class="monthly" id="monthly" hidden></div>
     <div class="pay" id="paySection">
       <div class="state" id="payLoading"><p>Loading secure payment form...</p></div>
@@ -241,6 +249,12 @@ select.state:focus { border-color: var(--teal); outline: none; }
       $('previewLink').href = info.previewUrl; $('previewCard').hidden = false;
       $('decide').hidden = false; $('step1Label').textContent = 'Approve preview and sign';
       $('subtitle').textContent = 'Hi ' + (info.fullName || 'there') + '! Look at your preview, approve it and sign, then pay below.';
+    }
+    if (info.deposit) { $('totalLabel').textContent = 'Balance due'; $('step2Label').textContent = 'Pay the balance'; $('subtitle').textContent = 'Hi ' + (info.fullName || 'there') + '! Your ' + info.deposit + ' deposit is in. Read and sign your agreement, then pay the balance below.'; }
+    if (info.sampleUrl) {
+      $('sampleLink').href = info.sampleUrl; $('sampleCard').hidden = false;
+      $('sampleText').textContent = info.sampleDecision === 'with_changes' ? 'You approved your sample with changes. Your list is included in the agreement below and in your full build.'
+        : info.sampleDecision === 'as_is' ? 'You approved your sample as it is. The agreement below is for the full build.' : 'This is the sample we designed for you.';
     }
     $('ver').textContent = info.version;
     if (info.title) $('docTitle').textContent = info.title;
