@@ -277,7 +277,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   </div>
   <div class="steps">
     <div class="step"><strong>Send a request</strong>Tell us about your family and who this gift is for. Requesting is free.</div>
-    <div class="step"><strong>Reserve your build</strong>A $125 deposit by December 31 locks in the $499 holiday price and your build slot. The deposit is non-refundable and applied to your total.</div>
+    <div class="step"><strong>Reserve your build</strong><span class="hol">A $125 deposit by December 31 locks in the $499 holiday price and your build slot. </span><span class="reg" hidden>A $125 deposit reserves your build slot. </span>The deposit is non-refundable and applied to your total.</div>
     <div class="step"><strong>Share your first 20–25</strong>Send the names and details, starting with your matriarch and patriarch, then their children, spouses, and grandchildren. We'll build your shell so you can approve the colors and layout.</div>
     <div class="step"><strong>Approve, pay the balance, celebrate</strong>Once you love your finished tree, you pay the $374 balance and we hand you the dashboard. Your build can finish after the new year, and your holiday price still holds.</div>
   </div>
@@ -288,7 +288,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   <div class="center">
     <p class="sec-eyebrow" id="reqEyebrow">Holiday special</p>
     <h2 class="sec-title">Request your family's tree</h2>
-    <p class="sec-sub">Reserve with a $125 deposit by December 31 to lock in the $499 holiday price, even if your tree is finished after the new year. From January 1, family tree builds return to $799.</p>
+    <p class="sec-sub"><span class="hol">Reserve with a $125 deposit by December 31 to lock in the $499 holiday price, even if your tree is finished after the new year. From January 1, family tree builds return to $799.</span><span class="reg" hidden>Reserve your build slot with a $125 deposit. It is applied in full to your total.</span></p>
   </div>
   <div class="form-card">
     <div class="state-box" id="closedBox" role="status">
@@ -300,14 +300,14 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
     <div class="state-box" id="doneBox" role="status" tabindex="-1">
       <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-7-2.5-7-5.5 0-2 1.3-3.4 3-3.8C8.4 3.9 10 2 12 2s3.6 1.9 4 3.7c1.7.4 3 1.8 3 3.8 0 3-2.5 5.5-7 5.5z"/></svg></div>
       <h3>Request received!</h3>
-      <p>Thank you! We'll be in touch soon with your private deposit link. Your $499 holiday price and build slot are locked once your $125 deposit is received by December 31.</p>
+      <p>Thank you! Check your email for your private $125 deposit link. <span class="hol">Your $499 holiday price and build slot are locked once your deposit is received by December 31.</span><span class="reg" hidden>Your build slot is reserved once your deposit is received.</span></p>
       <p>In the meantime, start gathering names, dates and photos for your first 20–25 family members.</p>
     </div>
 
     <form id="treeForm" novalidate>
       <div class="honey" aria-hidden="true"><label for="website2">Leave this empty</label><input type="text" id="website2" tabindex="-1" autocomplete="off"></div>
       <div class="price-row">
-        <div><div class="price"><s class="was">$799</s> $499</div><small>One-time · your family site, family dashboard, and first 20–25 people</small></div>
+        <div><div class="price"><s class="was hol">$799</s> <span id="priceNow">$499</span></div><small>One-time · your family site, family dashboard, and first 20–25 people</small></div>
         <div style="max-width:380px;font-size:14px;color:var(--muted);">Includes two websites: your interactive family tree, private and password-protected for family only, or shared with a public link if you choose, and a family dashboard at a separate link where a few family members add photos, update stories, and add, remove, or edit family members whenever they need to.</div>
       </div>
 
@@ -315,7 +315,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
         <p><strong>Split it with family:</strong> about $125 each for four siblings, about $100 each for five.</p>
         <p><strong>How payment works:</strong> $125 deposit by December 31 to reserve (non-refundable, applied to your total) + $374 balance when you approve your finished tree.</p>
       </div>
-      <p class="note-box"><strong>Holiday pricing through December 31.</strong> The $125 deposit is non-refundable, because it reserves your build slot and locks the holiday price. It is applied in full to your total, leaving a $374 balance due when you approve your finished tree. Planning a reunion or a milestone birthday in the new year? You can still request your tree; January requests are $799.</p>
+      <p class="note-box" id="holNote"><strong>Holiday pricing through December 31.</strong> The $125 deposit is non-refundable, because it reserves your build slot and locks the holiday price. It is applied in full to your total, leaving a $374 balance due when you approve your finished tree. Planning a reunion or a milestone birthday in the new year? You can still request your tree; January requests are $799.</p>
 
       <p class="group-lab">About you and your family</p>
       <div class="fields">
@@ -372,10 +372,10 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
       </details>
 
       <div class="total-row"><span>Total</span><strong id="total">$499</strong></div>
-      <p class="fine" id="payBreak"><strong>$125 deposit to reserve by December 31 + $374 balance on approval.</strong> Requesting is free. We'll send you a private payment link for the $125 deposit; your holiday price and build slot are locked once the deposit is received. The deposit is non-refundable and applied to your total.</p>
+      <p class="fine" id="payBreak"><strong>$125 deposit to reserve by December 31 + $374 balance on approval.</strong> Requesting is free. We'll email you a private payment link for the $125 deposit; your build slot<span class="hol"> and holiday price are</span><span class="reg" hidden> is</span> locked once the deposit is received. The deposit is non-refundable and applied to your total.</p>
       <div class="missing" id="missing"></div>
       <button type="submit" class="send" id="sendBtn">Start My Request</button>
-      <p class="fine" style="text-align:center;margin-top:10px;">Free to request. We'll send your $125 deposit link to lock the $499 holiday price.</p>
+      <p class="fine" style="text-align:center;margin-top:10px;">Free to request. We'll email your $125 deposit link right away.</p>
       <div class="form-msg" id="formMsg" role="alert"></div>
     </form>
   </div>
@@ -558,7 +558,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modal').classList.contains('open')) close(); });
 
   /* ── Request form ── */
-  var API = 'https://api.tecwebstudio.com', PRICE = 499, ADDON = 75, host = 'subdomain';
+  var API = 'https://api.tecwebstudio.com', PRICE = 499, DEP = 125, HOL = true, ADDON = 75, host = 'subdomain';
   document.querySelectorAll('.host-card').forEach(function (b) {
     b.addEventListener('click', function () {
       host = b.getAttribute('data-host');
@@ -576,7 +576,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
   function update() {
     var own = host === 'own';
     $('addrSuffix').hidden = own; $('fAddr').placeholder = own ? 'thebrownfamily.com' : 'brownfamily';
-    var tot = PRICE + (own ? ADDON : 0); $('total').textContent = '$' + tot; $('payBreak').firstChild.textContent = '$125 deposit to reserve by December 31 + $' + (tot - 125) + ' balance on approval.';
+    var tot = PRICE + (own ? ADDON : 0); $('total').textContent = '$' + tot; $('payBreak').firstChild.textContent = '$' + DEP + ' deposit to reserve' + (HOL ? ' by December 31' : '') + ' + $' + (tot - DEP) + ' balance on approval.';
     var m = missing();
     $('missing').style.display = m.length ? 'block' : 'none';
     $('missing').innerHTML = m.length ? '<strong>Before you send:</strong><ul>' + m.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
@@ -587,7 +587,14 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
 
   fetch(API + '/special/status?product=family_tree').then(function (r) { return r.json(); }).then(function (s) {
     if (!s || !s.ok) return;
-    $('heroDates').textContent = s.open ? 'Requests close ' + s.closes : 'Requests open ' + s.opens + ' – ' + s.closes;
+    if (s.price) PRICE = s.price;
+    if (s.deposit) DEP = s.deposit;
+    HOL = !!s.holiday;
+    document.querySelectorAll('.hol').forEach(function (el) { el.hidden = !HOL; });
+    document.querySelectorAll('.reg').forEach(function (el) { el.hidden = HOL; });
+    $('priceNow').textContent = '$' + PRICE; $('holNote').hidden = !HOL;
+    $('heroDates').textContent = !s.open ? 'Requests are closed right now' : (HOL ? 'Holiday pricing through ' + s.holidayEnds : 'Requests open all year');
+    update();
     if (!s.open) {
       $('treeForm').style.display = 'none';
       $('closedText').textContent = 'Family Tree Build requests open ' + s.opens + ' and close ' + s.closes + ' each year. Explore the sample tree above in the meantime!';
@@ -606,8 +613,7 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
       product: 'family_tree', fullName: $('fName').value.trim(), email: $('fEmail').value.trim(), phone: $('fPhone').value.trim(),
       hosting: host, wishedAddress: $('fAddr').value.trim(), familyName: $('fFamily').value.trim(), matriarch: $('fMat').value.trim(),
       patriarch: $('fPat').value.trim(), colors: $('fColors').value.trim(), bloodline: $('fBlood').value, features: feats,
-      neededBy: $('fNeeded').value.trim(), giftFor: $('fGift').value.trim(), visibility: vis,
-      notes: ('Gift for: ' + ($('fGift').value.trim() || 'n/a') + ' | Who should see it: ' + vis + (notes ? ' | ' + notes : ''))
+      neededBy: $('fNeeded').value.trim(), giftFor: $('fGift').value.trim(), visibility: vis, notes: notes
     }) }).then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
       if (!x.r.ok || !x.j.ok) throw new Error(x.j && x.j.message || '');
       done();
@@ -616,6 +622,27 @@ body.fall .demo-head, body.fall .card-top { background: linear-gradient(120deg, 
       $('formMsg').textContent = err.message || 'Something went wrong sending your request. Please try again, or email info@tecwebstudio.com.';
     });
   });
+  /* Coming back from the Stripe deposit page (or a deposit link that can't be used) */
+  var qs = new URLSearchParams(location.search), dep = qs.get('deposit');
+  function depositNote(title, text) {
+    var b = $('doneBox'); b.querySelector('h3').textContent = title;
+    var ps = b.querySelectorAll('p'); ps[0].textContent = text; if (ps[1]) ps[1].textContent = '';
+    $('treeForm').style.display = 'none'; b.classList.add('show');
+    b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (dep === 'thanks') {
+    var sid = qs.get('sid'), ok = "Your deposit is paid and your build slot is reserved. We'll email your receipt, and next we'll ask you for the names and details of your first 20 to 25 family members.";
+    if (sid) {
+      fetch(API + '/special/deposit-complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId: sid }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { depositNote(j && j.ok ? 'Deposit received. Thank you!' : 'Thank you!', j && j.ok ? ok : "Your payment went through. If you don't get a receipt email shortly, email info@tecwebstudio.com."); })
+        .catch(function () { depositNote('Thank you!', "Your payment went through. If you don't get a receipt email shortly, email info@tecwebstudio.com."); });
+    } else depositNote('Deposit received. Thank you!', ok);
+  } else if (dep === 'late') {
+    depositNote('The holiday price has ended', 'The $499 holiday price ended December 31, so this deposit link can no longer be used. Email info@tecwebstudio.com and we will happily help you get started at our regular price.');
+  } else if (dep === 'invalid' || dep === 'error') {
+    depositNote('We could not open that link', 'Please email info@tecwebstudio.com and we will send you a fresh deposit link.');
+  }
   function done() { $('treeForm').style.display = 'none'; $('doneBox').classList.add('show'); $('doneBox').focus(); }
   update();
 })();
