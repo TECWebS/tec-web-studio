@@ -94,7 +94,7 @@
             '<div class="fam-two-card">' +
               '<div class="fam-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2z"/></svg></div>' +
               '<h4>1. Your Family Site</h4>' +
-              '<p class="fam-two-who">Seen by your family and the public</p>' +
+              '<p class="fam-two-who">Private for family only, or public if you choose</p>' +
               '<p>The beautiful tree, photos, stories, and recipes that everyone visits and shares. This is the website your relatives and visitors see.</p>' +
             '</div>' +
             '<div class="fam-two-card">' +
@@ -108,9 +108,9 @@
         '</div>' +
 
         '<div class="fam-cta">' +
-          '<div class="fam-price"><s class="was">$799</s> $499<small>' + season + ' special · a full year of hosting included</small></div>' +
+          '<div class="fam-price"><s class="was">$799</s> $499<small>' + season + ' special · a full year of hosting included · reserve with a $125 deposit by Dec 31</small></div>' +
           '<a href="' + REQUEST_URL + '" class="fam-btn">Start My Family Tree ' + ARROW + '</a>' +
-          '<p class="fam-steps">You send a request, we build your preview first, and you only pay once you love it.</p>' +
+          '<p class="fam-steps">Requesting is free. A $125 deposit by Dec 31 locks the $499 price (non-refundable, applied to your total), and siblings can split it.</p>' +
           '<a href="family-tree.html" class="fam-sample">Explore a sample tree first</a>' +
         '</div>' +
       '</div>';
