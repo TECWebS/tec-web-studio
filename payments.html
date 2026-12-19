@@ -638,8 +638,8 @@
 
   // Your own editor (backend). Must match ORDER_EDITOR in checkout.js on the Worker.
   var EDITOR = {
-    lite: { label: 'Editor Lite', short: 'Editor Lite', price: 300, detail: 'Change the wording on any page and swap your photos, whenever you like.' },
-    plus: { label: 'Editor Plus', short: 'Editor Plus', price: 600, detail: 'Everything in Lite, plus lists you manage yourself (services, menu items, events, gallery) and forms that save to your dashboard.' }
+    lite: { label: 'Editor Lite', short: 'Editor Lite', price: 150, detail: 'Change the wording on any page and swap your photos, whenever you like.' },
+    plus: { label: 'Editor Plus', short: 'Editor Plus', price: 300, detail: 'Everything in Lite, plus lists you manage yourself (services, menu items, events, gallery) and forms that save to your dashboard.' }
   };
   var EDITOR_PACKAGES = ['business', 'complete'];
   function editorAllowed() { return !!state.pkg && EDITOR_PACKAGES.indexOf(state.pkg) !== -1 && state.mgmt !== 'wix'; }
