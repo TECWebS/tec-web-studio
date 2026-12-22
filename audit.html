@@ -284,6 +284,21 @@
   .option-item input:disabled + label { opacity: 0.45; cursor: not-allowed; }
   .limit-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
 
+  /* ── Referral discount note (e.g. ?code=CHURCH40 from a client-site credit card) ── */
+  .promo-note {
+    display: none;
+    border: 1.5px solid var(--gold);
+    background: #fffbea;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5c4700;
+  }
+  .promo-note.visible { display: block; }
+  .promo-note strong { color: var(--dark); }
+
   /* ── Honeypot (hidden from people, visible to bots) ── */
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -388,6 +403,8 @@
   </div>
 
   <div class="form-card">
+
+    <div class="promo-note" id="promoNote" role="status"></div>
 
     <div class="success-message" id="successMsg" role="status" tabindex="-1">
       <div class="success-icon">
@@ -580,6 +597,33 @@
 
   const $ = (id) => document.getElementById(id);
 
+  // ── Referral codes from client-site credit cards ──
+  // e.g. audit.html?utm_source=SJCC&code=CHURCH40. The code is shown to the
+  // visitor, sent with the audit so it's on the lead, and is the code to put
+  // in their payment link later (payment.html?package=...&code=CHURCH40).
+  // The Worker still decides whether it's valid when they request and pay.
+  const REFERRAL_OFFERS = {
+    CHURCH40: 'Your church gets <strong>40% off</strong> Quick Start, Business Website, or Complete Brand + Website. Code <strong>CHURCH40</strong> is saved with your request, so you don\'t need to remember it.'
+  };
+  const referral = (function () {
+    let code = '', source = '';
+    try {
+      const q = new URLSearchParams(window.location.search);
+      code = (q.get('code') || q.get('promo') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+      source = (q.get('utm_source') || '').trim().replace(/[^A-Za-z0-9 _-]/g, '').slice(0, 40);
+      if (code) sessionStorage.setItem('tecReferral', JSON.stringify({ code: code, source: source }));
+      else {
+        const saved = JSON.parse(sessionStorage.getItem('tecReferral') || 'null');
+        if (saved && saved.code) { code = saved.code; source = saved.source || ''; }
+      }
+    } catch (e) {}
+    return { code: code, source: source };
+  })();
+  if (referral.code && REFERRAL_OFFERS[referral.code]) {
+    $('promoNote').innerHTML = REFERRAL_OFFERS[referral.code];
+    $('promoNote').classList.add('visible');
+  }
+
   // ── Website field depends on "where are you starting from" ──
   function noSiteSelected() {
     const r = document.querySelector('input[name="startingPoint"]:checked');
@@ -701,7 +745,9 @@
       startingPoint: document.querySelector('input[name="startingPoint"]:checked').value,
       websiteUrl:    noSiteSelected() ? 'None yet' : $('websiteUrl').value.trim(),
       focusAreas:    focus.length ? focus.join(', ') : 'No preference',
-      notes:         $('notes').value.trim(),
+      notes:         $('notes').value.trim() + (referral.code ? (($('notes').value.trim() ? '\n\n' : '') + 'Referral code: ' + referral.code + (referral.source ? ' (from ' + referral.source + ')' : '')) : ''),
+      discountCode:  referral.code,
+      referralSource: referral.source,
 
       // Style preferences for the sample website
       styleVibe:      checkedValues('styleVibe'),
